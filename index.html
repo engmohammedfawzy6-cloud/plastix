@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plastix توريدات المصانع</title>
+<meta name="description" content="Plastix: متجر توريدات المصانع وقطع غيار مكن البلاستيك في مصر. سخانات، تيفلون، انفرترات، حساسات، مستهلكات، وطابعات 3D. اطلب أونلاين أو ابعت قايمة احتياجات مصنعك واستلم عرض سعر.">
+<meta property="og:title" content="Plastix — توريدات المصانع وقطع غيار مكن البلاستيك">
+<meta property="og:description" content="اطلب قطع الغيار والمستلزمات أونلاين أو ابعت قايمة احتياجات مصنعك واستلم عرض سعر.">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#141414">
+<meta name="claude:search" content="نموذج تجريبي لمتجر إلكتروني عربي كبير لتوريدات المصانع: قطع غيار مكن البلاستيك، الكهرباء والانفرترات والحساسات، التيفلون والسخانات، المستهلكات والكيماويات، العدد والسلامة والتغليف، وطابعات 3D، بتصميم المتاجر الكبيرة زي أمازون ونون. فيه هيدر بحث بالأقسام، بانر متحرك، صفوف منتجات، فلاتر، صفحة منتج بصندوق شراء، سلة وإتمام طلب بخطوات، طلب عرض سعر وإرسال قايمة احتياجات المصنع وطلب تصنيع طابعة 3D، وبحث بالصورة ومساعد ذكي بيدوّر في المنتجات مع العميل، ولوحة إدارة. الشكل الأساسي أسود وأصفر صناعي بخط آي بي إم بلكس وزوايا مدوّرة، ومن لوحة الإدارة تقدر تغيّر الألوان والخط والزوايا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a big professional marketplace, calm and dense, built for buyers in factories
+   IDEA a large online store: department search bar, deal banners, shelves of products, a buy box
+   PICTURE the rotating hero banner with drawn machines, printers and filament spools; every product drawn as its part
+   COLOUR page grey #eef1f6, white cards, deep cobalt #0f2f9c header, cobalt #1240e0 nav, signal orange #ff5a1f for buy
+   TYPE IBM Plex Sans Arabic 700 + 400
+   LAYOUT two-row header, hero with category cards overlapping it, shelves; product page image | details | buy box; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2ef,#0b0b0a);--card:light-dark(#ffffff,#10162b);--ink:light-dark(#0f1424,#e9ecf8);--mut:light-dark(#596079,#9aa2c4);--line:light-dark(#dde2ec,#222a48);--hd:#141414;--nav:#2b2b2b;--co:light-dark(#1f1f1f,#f2c94c);--coS:light-dark(#f3f1ea,#1c1b17);--or:#f2b705;--orH:#d9a300;--ok:light-dark(#0b7a43,#4fd18b);--okB:light-dark(#e3f6ec,#0f2a1d);--red:light-dark(#c62626,#ff7b7b);--f1:color-mix(in srgb,var(--hd) 80%,#fff);--f2:color-mix(in srgb,var(--hd) 75%,#000);--f3:color-mix(in srgb,var(--hd) 55%,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--co)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(12px,2vw)}
+.btn{min-height:44px;padding:0 18px;border-radius:var(--rb,999px);border:1px solid var(--line);background:var(--card);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.or{background:var(--or);border-color:var(--or);color:#fff}.btn.or:hover{background:var(--orH)}
+.btn.co{background:var(--nav);border-color:var(--nav);color:#fff}
+.btn.w{width:100%}
+:focus-visible{outline:3px solid color-mix(in srgb,#ff5a1f 55%,transparent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--card);border-radius:var(--r,10px)}
+.sample{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--hd);color:#fff;position:sticky;top:0;z-index:30}
+.hd .r1{display:flex;align-items:center;gap:10px;padding-block:8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;direction:ltr;color:#fff;background:none;border:1px solid transparent;border-radius:6px;padding:4px 6px}
+.logo i{width:32px;height:32px;border-radius:8px;background:#fff;color:var(--hd);display:grid;place-items:center;font-style:normal}
+.logo b{color:var(--or)}
+.hbtn{background:none;border:1px solid transparent;border-radius:6px;color:#fff;padding:4px 8px;text-align:start;line-height:1.25;min-height:44px}
+.hbtn:hover,.logo:hover{border-color:#ffffff88}
+.hbtn small{display:block;color:#c7d2ff;font-size:12.5px}.hbtn b{font-size:14.5px}
+.srch{flex:1 1 420px;display:flex;border-radius:10px;overflow:hidden;background:#fff;min-height:44px}
+.srch select{border:0;background:#e9ecf5;color:#0f1424;padding:0 8px;font-size:14px;max-width:130px}
+.srch input{flex:1;border:0;padding:0 12px;font-size:16px;outline:0;color:#0f1424;background:#fff}
+.srch button{border:0;background:var(--or);color:#fff;width:52px;display:grid;place-items:center}
+.cartb{display:flex;align-items:flex-end;gap:4px;font-weight:700}
+.cartb .c{position:relative;width:38px;height:30px}
+.cartb .c span{position:absolute;top:-6px;right:9px;color:var(--or);font-size:16px;font-weight:700;width:20px;text-align:center}
+.r2{background:var(--nav)}
+.r2 .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.r2 button{flex:none;background:none;border:1px solid transparent;color:#fff;padding:7px 10px;border-radius:6px;font-size:14.5px;white-space:nowrap}
+.r2 button:hover{border-color:#ffffffaa}
+.r2 .hot{color:var(--or);font-weight:700}
+@media(max-width:760px){.srch{order:3;flex-basis:100%}.hd .r1{gap:6px}.hide-s{display:none}}
+</style>
+<header class="hd">
+ <div class="wrap r1">
+  <button class="logo" data-go="" aria-label="الرئيسية"><i id="logoI">P</i><span id="storeName">Plast<b>ix</b></span></button>
+  <button class="hbtn hide-s" data-gov><small>التوصيل لـ</small><b id="govN">القاهرة</b></button>
+  <form class="srch" id="sForm" role="search">
+   <select id="sCat" aria-label="القسم"></select>
+   <input id="q" type="search" placeholder="دوّر على أي صنف: تيفلون، انفرتر، سخان خزف، تنر، رولمان" aria-label="بحث" autocomplete="off">
+   <button aria-label="بحث"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  </form>
+  <button class="hbtn" data-go="admin"><small>أهلا بيك</small><b>لوحة الإدارة</b></button>
+  <button class="hbtn cartb" data-go="cart" aria-label="السلة"><span class="c"><svg width="38" height="30" viewBox="0 0 38 30" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 4h6l4 16h20l4-12H11"/><circle cx="15" cy="26" r="2.4"/><circle cx="29" cy="26" r="2.4"/></svg><span class="num" id="cartN">0</span></span><span>السلة</span></button>
+ </div>
+ <nav class="r2" aria-label="الأقسام"><div class="wrap" id="nav2"></div></nav>
+</header>
+
+<main id="view"></main>
+
+<style>
+.foot{margin-top:28px}
+.totop{display:block;width:100%;border:0;background:var(--f1);color:#fff;padding:14px;font-size:14px}
+.fmain{background:var(--f2);color:#c9d2ee;padding:32px 0}
+.fmain .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.fmain b{color:#fff;display:block;margin-bottom:8px}
+.fmain button{display:block;background:none;border:0;color:#c9d2ee;padding:3px 0;font-size:14.5px;text-align:start}
+.fmain button:hover{text-decoration:underline;color:#fff}
+.fmain p{margin:0 0 4px;font-size:14.5px}
+.fbot{background:var(--f3);color:#9aa6cf;text-align:center;padding:14px;font-size:13px}
+</style>
+<footer class="foot">
+ <button class="totop" data-top>ارجع لأول الصفحة</button>
+ <div class="fmain"><div class="wrap">
+  <div><b id="fName">Plastix</b><p>توريدات عامة وقطع غيار للمصانع: مكن البلاستيك، الكهرباء والتحكم، التيفلون والسخانات، المستهلكات والكيماويات، العدد والسلامة والتغليف. تصنيع محلي أو مستورد.</p></div>
+  <div><b>تسوّق</b><div id="fCats"></div></div>
+  <div><b>خدماتنا</b><button data-supply>توريد قايمة احتياجات المصنع</button><button data-build>تصنيع طابعة 3D حسب الطلب</button><button data-quote="">طلب عرض سعر لقطعة</button><button data-cat="svc">زيارة فني صيانة</button></div>
+  <div><b>تواصل معانا</b><p id="fPhone" class="num">واتساب: 01000000000</p><p>الدفع: كاش عند الاستلام، فودافون كاش، انستاباي</p><p>الشحن لكل محافظات مصر</p></div>
+ </div></div>
+ <div class="fbot">نموذج تجريبي: المنتجات والأسعار وأرقام التواصل كلها للتجربة.</div>
+</footer>
+
+<style>
+.hero{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-height:clamp(260px,34vw,420px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;padding:clamp(18px,3vw,40px) max(16px,5vw) clamp(110px,12vw,170px)}
+.slide h2{font-size:clamp(26px,3.4vw,44px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.slide p{margin:0 0 16px;max-width:30em;font-size:16px}
+.slide svg{width:100%;height:auto;max-height:300px}
+.s1{background:color-mix(in srgb,var(--nav) 16%,#fff);color:color-mix(in srgb,var(--hd) 90%,#000)}.s2{background:color-mix(in srgb,var(--or) 22%,#fff);color:#2a2200}.s3{background:#e7e8ea;color:#141414}
+:root[data-theme=dark] .s1{background:color-mix(in srgb,var(--nav) 30%,#000);color:#eef}:root[data-theme=dark] .s2{background:color-mix(in srgb,var(--or) 18%,#000);color:#fff3c4}:root[data-theme=dark] .s3{background:#1c1d20;color:#eee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s1{background:color-mix(in srgb,var(--nav) 30%,#000);color:#eef}:root:not([data-theme=light]) .s2{background:color-mix(in srgb,var(--or) 18%,#000);color:#fff3c4}:root:not([data-theme=light]) .s3{background:#1c1d20;color:#eee}}
+.harr{position:absolute;top:28%;width:44px;height:80px;border:0;background:#ffffffaa;color:#0f1424;font-size:28px;border-radius:8px;z-index:2}
+.harr.pv{right:8px}.harr.nx{left:8px}
+@media(max-width:760px){.harr{top:auto;bottom:64px;width:36px;height:48px;font-size:22px}}
+.dots{position:absolute;bottom:clamp(96px,11vw,156px);left:0;right:0;display:flex;gap:8px;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#0f142455;padding:0}
+.dots button[aria-current=true]{background:var(--or);width:26px;border-radius:5px}
+.over{position:relative;margin-top:clamp(-150px,-11vw,-96px);z-index:3}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.slide{grid-template-columns:1fr}.slide svg{max-height:150px}}
+@media(max-width:480px){.cgrid{grid-template-columns:1fr}}
+.cbox{padding:16px;display:flex;flex-direction:column}
+.cbox h3{margin:0 0 10px;font-size:19px}
+.c4{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.c4 button{border:0;background:none;padding:0;text-align:start;font-size:13px;color:var(--ink)}
+.c4 .im{background:var(--coS);border-radius:6px;aspect-ratio:1.25;display:grid;place-items:center;margin-bottom:4px}
+.c4 .im svg{width:70%;height:70%;color:var(--co)}
+.more{background:none;border:0;color:var(--co);padding:10px 0 0;text-align:start;font-size:14.5px}
+.more:hover{text-decoration:underline}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dg button{border:1px solid var(--line);background:var(--card);border-radius:var(--r,10px);padding:10px;text-align:start;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.dg button:hover{border-color:var(--or)}
+.dg .im{background:var(--coS);border-radius:8px;aspect-ratio:1.6;display:grid;place-items:center}
+.dg .im svg{width:60%;height:70%;color:var(--co)}
+.dg b{font-size:14.5px;line-height:1.3}
+.dg small{color:var(--mut);font-size:12.5px}
+.optg{display:grid;gap:6px;margin:10px 0}
+.optg label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:14px}
+.optg label:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 8%,var(--card))}
+.optg input{accent-color:var(--or);width:18px;height:18px}
+.optg b.num{margin-inline-start:auto}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.trust div{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.trust svg{flex:none;color:var(--or)}
+.trust b{display:block;font-size:15px}.trust small{color:var(--mut);font-size:13.5px}
+.shelf{padding:16px 16px 10px;margin:16px 0;position:relative}
+.shelf .sh{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.shelf h2{margin:0;font-size:21px}
+.rowp{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px}
+.rowp>*{flex:0 0 clamp(170px,17vw,220px);scroll-snap-align:start}
+.sarr{position:absolute;top:46%;width:40px;height:72px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:24px;z-index:2}
+.sarr.pv{right:-4px}.sarr.nx{left:-4px}
+@media(max-width:600px){.sarr{display:none}}
+.band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:18px;padding:22px clamp(16px,3vw,36px);background:var(--hd);color:#fff;border-radius:10px;margin:16px 0}
+.band h2{margin:0 0 8px;font-size:clamp(22px,2.6vw,32px);line-height:1.15}
+.band p{margin:0 0 14px;color:#d3dcff}
+.band svg{width:100%;max-height:190px}
+@media(max-width:700px){.band{grid-template-columns:1fr}}
+</style>
+
+<style>
+.pc{border:0;background:var(--card);padding:0;text-align:start;display:flex;flex-direction:column;border-radius:8px;color:var(--ink)}
+.pc .im{background:var(--coS);border-radius:8px;aspect-ratio:1.1;display:grid;place-items:center;position:relative}
+.pc .im svg{width:66%;height:66%;color:var(--co)}
+.pc .bd{padding:8px 2px 4px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pc .nm{font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.pc .nm:hover{color:var(--co)}
+.pr{font-weight:700;font-size:21px;line-height:1.2}
+.pr sup{font-size:12px;font-weight:500;margin-inline-start:2px}
+.pq{font-weight:700;color:var(--co);font-size:15px}
+.del{font-size:13px;color:var(--mut)}
+.del b{color:var(--ink)}
+.badge{position:absolute;top:8px;right:8px;font-size:12px;border-radius:4px;padding:1px 8px;background:var(--or);color:#fff}
+.badge.g{background:#0b7a43}.badge.b{background:var(--nav)}
+.stk{font-size:13px}.stk.ok{color:var(--ok)}.stk.lo{color:var(--red)}
+</style>
+
+<style>
+.lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;margin-top:14px}
+@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.side{padding:14px;align-self:start;position:sticky;top:130px}
+@media(max-width:860px){.side{position:static}}
+.side h3{font-size:15.5px;margin:12px 0 6px}
+.side h3:first-child{margin-top:0}
+.side button.f{display:block;background:none;border:0;padding:5px 0;text-align:start;font-size:14.5px;color:var(--ink);width:100%}
+.side button.f[aria-pressed=true]{font-weight:700;color:var(--co)}
+.side label{display:flex;gap:8px;align-items:center;min-height:34px;font-size:14.5px}
+.side input[type=checkbox],.side input[type=radio]{width:18px;height:18px;accent-color:var(--nav)}
+.rhead{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.rgrid .pc{padding:10px}
+.pc .add{margin-top:8px;min-height:38px;font-size:14px}
+.empty{padding:36px;text-align:center;color:var(--mut)}
+.crumbs{font-size:13.5px;color:var(--mut);margin:14px 0 8px;display:flex;gap:6px;flex-wrap:wrap}
+.crumbs button{background:none;border:0;padding:0;color:var(--co);font-size:13.5px}
+</style>
+
+<style>
+.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 300px;gap:22px;padding:18px;align-items:start}
+@media(max-width:1100px){.pp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.buy{grid-column:1/-1}}
+@media(max-width:700px){.pp{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+
+.gal .th{display:flex;flex-direction:column;gap:8px}
+.gal .th button{width:64px;height:64px;border:1px solid var(--line);border-radius:8px;background:var(--coS);padding:6px}
+.gal .th button[aria-pressed=true]{border:2px solid var(--or)}
+.gal .th svg,.gal .mn svg{width:100%;height:100%;color:var(--co)}
+.gal .mn{background:var(--coS);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;padding:12%;border:0;width:100%;cursor:zoom-in;position:relative}
+.gal .mn .zi{position:absolute;bottom:10px;left:10px;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px #0002}
+.gal .mn .zi svg{width:22px;height:22px;color:inherit}
+.zm{height:min(64vh,560px);overflow:auto;background:var(--coS);border-radius:10px;display:flex}
+.zm>div{margin:auto;flex:none;padding:4%}
+.zm svg{display:block;width:100%;height:auto;color:var(--co)}
+.zc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.zc .btn{width:44px;padding:0;font-size:22px}
+.zc .btn:disabled{opacity:.4;cursor:default}
+.zc .zt{width:52px;height:52px;border:1px solid var(--line);border-radius:8px;background:var(--coS);padding:5px}
+.zc .zt[aria-pressed=true]{border:2px solid var(--or)}
+.zc .zt svg{width:100%;height:100%;color:var(--co)}
+.info h1{font-size:clamp(22px,2.2vw,28px);line-height:1.3;margin:0 0 6px}
+.info .pn{color:var(--mut);font-size:14px}
+.info hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.info .bp{font-size:30px;font-weight:700}
+.info ul{margin:8px 0;padding-inline-start:20px}
+.info li{margin-bottom:4px}
+table.sp{width:100%;border-collapse:collapse;font-size:14.5px}
+.sp td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.sp td:first-child{background:var(--coS);width:40%;font-weight:500}
+.buy{border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:130px}
+@media(max-width:1100px){.buy{position:static}}
+.buy .bp{font-size:28px;font-weight:700}
+.buy select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 10px;width:100%;margin:8px 0 12px}
+.buy .btn{width:100%;margin-bottom:8px}
+.buy dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13.5px;margin:10px 0 0}
+.buy dt{color:var(--mut)}.buy dd{margin:0}
+</style>
+
+<style>
+.cartg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:16px;align-items:start}
+@media(max-width:900px){.cartg{grid-template-columns:1fr}}
+.cl{padding:18px}
+.cl h1{margin:0;font-size:28px}
+.ci{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){.ci{grid-template-columns:84px minmax(0,1fr)}.ci .pr{grid-column:2}}
+.ci .im{background:var(--coS);border-radius:8px;aspect-ratio:1;display:grid;place-items:center}
+.ci .im svg{width:72%;height:72%;color:var(--co)}
+.ci .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ci select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--coS);padding:0 8px}
+.lk{background:none;border:0;padding:0;color:var(--co);font-size:14px}
+.sbox{padding:18px;position:sticky;top:130px}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.steps{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+.steps span{padding:6px 14px;border-radius:999px;background:var(--card);font-size:14px;color:var(--mut)}
+.steps span.on{background:var(--nav);color:#fff}
+.sec{padding:18px;margin-bottom:14px}
+.sec h2{margin:0 0 12px;font-size:19px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;font-size:16px}
+.fld textarea{min-height:84px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.pay label:has(input:checked){border-color:var(--or);background:color-mix(in srgb,var(--or) 7%,var(--card))}
+.pay input{width:20px;height:20px;margin-top:3px;accent-color:var(--or)}
+.pay b{display:block}.pay small{color:var(--mut);font-size:13.5px}
+.note{background:var(--coS);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.sum{display:flex;justify-content:space-between;padding:4px 0;font-size:14.5px}
+.sum.t{font-size:19px;font-weight:700;color:var(--red);border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.done{max-width:640px;margin:28px auto;padding:28px;text-align:center}
+.done .okc{width:72px;height:72px;border-radius:50%;background:var(--okB);color:var(--ok);display:grid;place-items:center;font-size:36px;margin:0 auto 12px}
+@media(max-height:700px){.buy,.side,.sbox{position:static}}
+</style>
+
+<style>
+.dlg{position:fixed;inset:0;background:#0f142499;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.dlg.on{display:flex}
+.dlg .in{background:var(--card);border-radius:14px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px;position:relative}
+.dlg .x{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.adm{padding-top:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.tabs button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.tabs button[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-bottom:16px}
+.stats div{padding:14px}
+.stats small{display:block;color:var(--mut);font-size:13px}.stats b{font-size:24px}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+.t th,.t td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.t th{background:var(--coS);font-weight:500;white-space:nowrap}
+.t td .btn{min-height:36px;padding:0 12px;font-size:14px}
+.st{border-radius:6px;padding:2px 8px;font-size:13px;white-space:nowrap}
+.st.new{background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--or)}
+.st.ok{background:var(--okB);color:var(--ok)}
+.st.wait{background:var(--coS);color:var(--co)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--nav)}
+</style>
+<style>
+.lookb{position:fixed;bottom:16px;left:16px;z-index:40;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--or);color:#fff;font-weight:700;box-shadow:0 6px 18px #0003;display:flex;align-items:center;gap:8px}
+.th3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.th3 button{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:0;overflow:hidden;text-align:start}
+.th3 button[aria-pressed=true]{border-color:var(--or)}
+.th3 .sw{display:grid;grid-template-rows:22px 12px 40px}
+.th3 .nm{padding:8px 10px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.opts button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.opts button[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:700}
+</style>
+<button class="lookb" data-look hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="16" cy="10" r="1.5" fill="currentColor"/><path d="M12 21c-1.5 0-2-1.5-1-2.5s0-2.5-1.5-2.5H8"/></svg>غيّر الشكل</button>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="in"><button class="x" data-close aria-label="إغلاق">×</button><div id="dlgBody"></div></div></div>
+
+<script src="plastix.js"></script>
+<script>
+{
+const THEMES=[
+ {k:'cobalt',n:'كوبالت وبرتقالي',hd:'#0f2f9c',nav:'#1240e0',or:'#ff5a1f',orH:'#e84a12',co:'light-dark(#1240e0,#8fa8ff)',coS:'light-dark(#eef2ff,#141b38)',bg:'light-dark(#eef1f6,#070b16)'},
+ {k:'petrol',n:'بترولي ونحاسي',hd:'#0b3b3c',nav:'#0f5a5b',or:'#d97a1e',orH:'#bf6610',co:'light-dark(#0f6a6b,#6fd3cf)',coS:'light-dark(#e6f4f3,#0f2626)',bg:'light-dark(#eef3f2,#071211)'},
+ {k:'black',n:'أسود وأصفر صناعي',hd:'#141414',nav:'#2b2b2b',or:'#f2b705',orH:'#d9a300',co:'light-dark(#1f1f1f,#f2c94c)',coS:'light-dark(#f3f1ea,#1c1b17)',bg:'light-dark(#f2f2ef,#0b0b0a)',onOr:'#141414'},
+ {k:'red',n:'أحمر ورمادي المكن',hd:'#262a31',nav:'#3a4049',or:'#e0262b',orH:'#c21c21',co:'light-dark(#b81d22,#ff8a8d)',coS:'light-dark(#f6eeee,#241819)',bg:'light-dark(#f0f1f3,#0d0e10)'},
+ {k:'green',n:'أخضر ريسيكل',hd:'#0f3d2e',nav:'#146c43',or:'#f59e0b',orH:'#d98706',co:'light-dark(#11734a,#6ee0a5)',coS:'light-dark(#e8f5ee,#0f241a)',bg:'light-dark(#eef4f0,#07110c)'},
+ {k:'purple',n:'بنفسجي تقني',hd:'#2a1660',nav:'#3d2490',or:'#00b89c',orH:'#009e86',co:'light-dark(#4b2db0,#b8a6ff)',coS:'light-dark(#f0ecff,#1b1533)',bg:'light-dark(#f1f0f7,#0b0915)'}];
+const FONTS=[['IBM Plex Sans Arabic','آي بي إم بلكس'],['Cairo','القاهرة'],['Tajawal','تجوال'],['Almarai','المراعي'],['Noto Kufi Arabic','كوفي'],['Readex Pro','ريدكس']];
+const SHAPES=[['round','مدوّر','12px','999px'],['soft','ناعم','8px','8px'],['sharp','حاد','2px','2px']];
+const LK=(()=>{try{return JSON.parse(localStorage.getItem('pp_look'))||{}}catch(e){return{}}})();
+function applyLook(){const th=THEMES.find(x=>x.k===(LK.t||'black'))||THEMES[2],R=document.documentElement.style;
+ R.setProperty('--hd',th.hd);R.setProperty('--nav',th.nav);R.setProperty('--or',th.or);R.setProperty('--orH',th.orH);R.setProperty('--co',th.co);R.setProperty('--coS',th.coS);R.setProperty('--bg',th.bg);
+ let st=document.getElementById('lookCss');if(!st){st=document.createElement('style');st.id='lookCss';document.head.appendChild(st)}
+ st.textContent=th.onOr?`.btn.or,.srch button,.lookb,.badge:not(.g):not(.b){color:${th.onOr}!important}.logo b,.cartb .c span{color:${th.or}}`:'';
+ const f=LK.f||FONTS[0][0];if(f!==FONTS[0][0]&&!document.getElementById('lf_'+f.replace(/ /g,''))){const l=document.createElement('link');l.rel='stylesheet';l.id='lf_'+f.replace(/ /g,'');l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;500;700&display=swap';document.head.appendChild(l)}
+ document.body.style.fontFamily=`"${f}",Tahoma,sans-serif`;
+ const sh=SHAPES.find(x=>x[0]===LK.s)||SHAPES[0];R.setProperty('--r',sh[2]);R.setProperty('--rb',sh[3])}
+function lookD(){if(!document.getElementById('lfAll')){const l=document.createElement('link');l.rel='stylesheet';l.id='lfAll';l.href='https://fonts.googleapis.com/css2?'+FONTS.map(x=>'family='+x[0].replace(/ /g,'+')+':wght@400;700').join('&')+'&display=swap';document.head.appendChild(l)}
+ const th=LK.t||'black',f=LK.f||FONTS[0][0],s=LK.s||'round';
+ openD(`<h2 style="margin:0 0 4px;font-size:24px">غيّر شكل المتجر</h2><p style="color:var(--mut);margin:0 0 14px">اختار وشوف التغيير على الموقع علطول. الترتيب والأقسام مش هيتغيروا.</p>
+ <b style="display:block;margin-bottom:8px">الألوان</b><div class="th3">${THEMES.map(x=>`<button data-lt="${x.k}" aria-pressed="${x.k===th}"><div class="sw"><i style="background:${x.hd}"></i><i style="background:${x.nav}"></i><i style="background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px"><span style="width:44px;height:18px;border-radius:9px;background:${x.or}"></span><span style="flex:1;height:8px;border-radius:4px;background:${x.nav};opacity:.25"></span></i></div><div class="nm">${x.n}</div></button>`).join('')}</div>
+ <b style="display:block;margin-bottom:8px">الخط</b><div class="opts">${FONTS.map(([k,n])=>`<button data-lf="${k}" aria-pressed="${k===f}" style="font-family:'${k}',Tahoma">${n}</button>`).join('')}</div>
+ <b style="display:block;margin-bottom:8px">الزوايا</b><div class="opts">${SHAPES.map(([k,n,r])=>`<button data-ls="${k}" aria-pressed="${k===s}" style="border-radius:${r}">${n}</button>`).join('')}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn or" data-close>تمام كده</button><button class="btn" data-lreset>رجّع الشكل الأساسي (أسود وأصفر)</button></div>`)}
+const saveLook=()=>{try{localStorage.setItem('pp_look',JSON.stringify(LK))}catch(e){}applyLook()};
+const CATS_OLD=[
+ {k:'heat',n:'التسخين والحرارة',d:'سخانات وثرموكبلات'},
+ {k:'inj',n:'وحدة الحقن',d:'نوزل، بريمة، سلندر'},
+ {k:'hyd',n:'الهيدروليك',d:'بلوف، سيل، طلمبات'},
+ {k:'elec',n:'الكهرباء والكنترول',d:'كونتاكتور، كنترولر، حساسات'},
+ {k:'mold',n:'الإسطمبات',d:'قوالب وقطع إسطمبات'},
+ {k:'print',n:'الطباعة على البلاستيك',d:'حبر، باد، كليشيه'},
+ {k:'p3d',n:'طابعات 3D',d:'جاهزة أو تصنيع حسب الطلب'},
+ {k:'fil',n:'فيلامنت جديد',d:'PLA، PETG، ABS، TPU'},
+ {k:'rfil',n:'فيلامنت ريسيكل',d:'معاد تدويره وأرخص'},
+ {k:'aux',n:'معدات مساعدة',d:'مجففات وسحّابات'},
+ {k:'svc',n:'الصيانة',d:'فنيين وزيارات'}];
+const PIC={
+ heat:'<svg viewBox="0 0 120 90"><ellipse cx="60" cy="30" rx="38" ry="12" fill="none" stroke="currentColor" stroke-width="6"/><path d="M22 30v30a38 12 0 0 0 76 0V30" fill="currentColor" opacity=".18"/><path d="M22 30v30M98 30v30" stroke="currentColor" stroke-width="6"/><ellipse cx="60" cy="60" rx="38" ry="12" fill="none" stroke="currentColor" stroke-width="6"/><path d="M60 72v12M70 71v13" style="stroke:var(--or)" stroke-width="4"/></svg>',
+ sensor:'<svg viewBox="0 0 120 90"><rect x="14" y="38" width="44" height="14" rx="3" fill="currentColor"/><path d="M58 41h14v8H58" fill="currentColor" opacity=".5"/><path d="M14 40l-6 5 6 5" fill="currentColor"/><path d="M72 45c14 0 14-22 30-22" fill="none" style="stroke:var(--or)" stroke-width="4"/><path d="M72 45c14 0 14 22 30 22" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
+ nozzle:'<svg viewBox="0 0 120 90"><rect x="56" y="28" width="52" height="34" rx="4" fill="currentColor"/><path d="M58 34v22M66 34v22M74 34v22" stroke="#fff" stroke-width="2" opacity=".5"/><polygon points="56,28 56,62 24,52 24,38" fill="currentColor" opacity=".55"/><rect x="12" y="41" width="14" height="8" rx="2" style="fill:var(--or)"/></svg>',
+ screw:'<svg viewBox="0 0 120 90"><rect x="8" y="39" width="104" height="12" rx="6" fill="currentColor" opacity=".35"/><path d="M14 30l8 30M28 30l8 30M42 30l8 30M56 30l8 30M70 30l8 30M84 30l8 30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="98" y="36" width="16" height="18" rx="3" style="fill:var(--or)"/></svg>',
+ ring:'<svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="30" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="60" cy="45" r="30" fill="none" style="stroke:var(--or)" stroke-width="3" stroke-dasharray="6 8"/></svg>',
+ valve:'<svg viewBox="0 0 120 90"><rect x="18" y="40" width="84" height="32" rx="4" fill="currentColor"/><rect x="34" y="16" width="20" height="26" rx="3" fill="currentColor" opacity=".55"/><rect x="66" y="16" width="20" height="26" rx="3" fill="currentColor" opacity=".55"/><rect x="38" y="10" width="12" height="8" style="fill:var(--or)"/><rect x="70" y="10" width="12" height="8" style="fill:var(--or)"/><circle cx="40" cy="56" r="5" fill="#fff" opacity=".6"/><circle cx="60" cy="56" r="5" fill="#fff" opacity=".6"/><circle cx="80" cy="56" r="5" fill="#fff" opacity=".6"/></svg>',
+ seal:'<svg viewBox="0 0 120 90"><circle cx="44" cy="45" r="24" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="84" cy="45" r="16" fill="none" style="stroke:var(--or)" stroke-width="7"/></svg>',
+ elec:'<svg viewBox="0 0 120 90"><rect x="30" y="14" width="60" height="64" rx="5" fill="currentColor"/><rect x="38" y="24" width="44" height="18" rx="2" fill="#fff" opacity=".85"/><g style="fill:var(--or)"><circle cx="42" cy="58" r="5"/><circle cx="60" cy="58" r="5"/><circle cx="78" cy="58" r="5"/></g></svg>',
+ ctrl:'<svg viewBox="0 0 120 90"><rect x="26" y="14" width="68" height="62" rx="5" fill="currentColor"/><rect x="34" y="22" width="52" height="22" rx="2" fill="#0d1226"/><text x="60" y="39" text-anchor="middle" font-size="16" font-family="monospace" style="fill:var(--or)">220</text><g fill="#fff" opacity=".8"><rect x="36" y="54" width="12" height="10" rx="2"/><rect x="54" y="54" width="12" height="10" rx="2"/><rect x="72" y="54" width="12" height="10" rx="2"/></g></svg>',
+ prox:'<svg viewBox="0 0 120 90"><rect x="16" y="36" width="70" height="18" rx="4" fill="currentColor"/><path d="M26 36v18M36 36v18M46 36v18M56 36v18" stroke="#fff" stroke-width="2" opacity=".4"/><rect x="86" y="39" width="10" height="12" style="fill:var(--or)"/><path d="M96 45h18" stroke="currentColor" stroke-width="4"/></svg>',
+ mold:'<svg viewBox="0 0 120 90"><rect x="14" y="16" width="44" height="60" rx="3" fill="currentColor"/><rect x="62" y="16" width="44" height="60" rx="3" fill="currentColor" opacity=".55"/><g style="fill:var(--or)"><circle cx="36" cy="34" r="7"/><circle cx="36" cy="58" r="7"/></g><g fill="#fff" opacity=".7"><circle cx="84" cy="34" r="7"/><circle cx="84" cy="58" r="7"/></g></svg>',
+ ink:'<svg viewBox="0 0 120 90"><rect x="34" y="22" width="52" height="56" rx="6" fill="currentColor"/><rect x="30" y="16" width="60" height="10" rx="3" fill="currentColor" opacity=".6"/><rect x="34" y="40" width="52" height="20" style="fill:var(--or)"/></svg>',
+ pad:'<svg viewBox="0 0 120 90"><path d="M24 70c0-32 16-50 36-50s36 18 36 50z" style="fill:var(--or)" opacity=".85"/><rect x="18" y="68" width="84" height="10" rx="3" fill="currentColor"/></svg>',
+ plate:'<svg viewBox="0 0 120 90"><rect x="14" y="20" width="92" height="50" rx="4" fill="currentColor"/><rect x="40" y="34" width="40" height="22" rx="3" fill="none" style="stroke:var(--or)" stroke-width="4"/></svg>',
+ dryer:'<svg viewBox="0 0 120 90"><polygon points="34,14 86,14 76,58 44,58" fill="currentColor"/><rect x="50" y="58" width="20" height="14" fill="currentColor" opacity=".6"/><rect x="40" y="72" width="40" height="8" rx="2" fill="currentColor"/><rect x="86" y="24" width="18" height="24" rx="3" style="fill:var(--or)"/></svg>',
+ printer:'<svg viewBox="0 0 120 90"><rect x="20" y="10" width="80" height="8" rx="2" fill="currentColor"/><rect x="20" y="10" width="8" height="72" fill="currentColor"/><rect x="92" y="10" width="8" height="72" fill="currentColor"/><rect x="14" y="78" width="92" height="8" rx="2" fill="currentColor"/><rect x="50" y="18" width="18" height="16" rx="2" style="fill:var(--or)"/><path d="M59 34v6" style="stroke:var(--or)" stroke-width="3"/><rect x="34" y="64" width="52" height="5" fill="currentColor" opacity=".5"/><path d="M48 64c0-10 8-14 12-20 4 6 12 10 12 20z" style="fill:var(--or)" opacity=".75"/></svg>',
+ build:'<svg viewBox="0 0 120 90"><rect x="20" y="10" width="80" height="8" rx="2" fill="currentColor" opacity=".45"/><rect x="20" y="10" width="8" height="72" fill="currentColor" opacity=".45"/><rect x="92" y="10" width="8" height="72" fill="currentColor" opacity=".45"/><rect x="14" y="78" width="92" height="8" rx="2" fill="currentColor"/><path d="M40 30h40M40 30v40M80 30v40" style="stroke:var(--or)" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M86 22a10 10 0 0 0-11 13L55 55a4 4 0 0 0 6 6l20-20a10 10 0 0 0 13-11l-6 6-6-2-2-6z" fill="currentColor"/></svg>',
+ spool:'<svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="36" fill="currentColor"/><circle cx="60" cy="45" r="28" style="fill:var(--or)"/><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".45"><circle cx="60" cy="45" r="24"/><circle cx="60" cy="45" r="20"/><circle cx="60" cy="45" r="16"/></g><circle cx="60" cy="45" r="11" fill="currentColor"/><circle cx="60" cy="45" r="5" fill="#fff"/></svg>',
+ rspool:'<svg viewBox="0 0 120 90"><circle cx="60" cy="45" r="36" fill="currentColor"/><circle cx="60" cy="45" r="28" fill="#4fd18b"/><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"><circle cx="60" cy="45" r="24"/><circle cx="60" cy="45" r="20"/></g><circle cx="60" cy="45" r="13" fill="currentColor"/><path d="M53 47l4-7 4 7M63 41l3 6h-8M55 49h9" stroke="#4fd18b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ svc:'<svg viewBox="0 0 120 90"><path d="M78 14a18 18 0 0 0-20 24L24 72a7 7 0 0 0 10 10l34-34a18 18 0 0 0 24-20l-11 11-10-3-3-10z" fill="currentColor"/><circle cx="30" cy="76" r="3" style="fill:var(--or)"/></svg>'};
+Object.assign(PIC,PICX);
+const SEED_OLD=[
+ {id:'p1',name:'سخان حلقة نحاس 60×50 مم 220V',pn:'BH-6050-300',cat:'heat',pic:'heat',price:350,stock:40,fit:'كل ماكينات الحقن والبثق',specs:'القدرة: 300 وات|الجهد: 220 فولت|الخامة: نحاس مع عزل ميكا'},
+ {id:'p2',name:'ثرموكابل نوع J بقلاوظ M6 سلك 2 متر',pn:'TC-J-M6-2M',cat:'heat',pic:'sensor',price:180,stock:120,fit:'Haitian، Chen Hsong، Borche',specs:'النوع: J|المدى: 0 إلى 400 درجة|السلك: 2 متر'},
+ {id:'p3',name:'سخان كارتريدج 10×100 مم',pn:'CH-10100-250',cat:'heat',pic:'sensor',price:140,stock:5,fit:'الإسطمبات ورؤوس الهوت رنر',specs:'القدرة: 250 وات|القطر: 10 مم|الطول: 100 مم'},
+ {id:'p4',name:'نوزل كامل لماكينة حقن 150 طن',pn:'NZ-150-SR15',cat:'inj',pic:'nozzle',price:950,stock:8,fit:'Haitian MA1600، Chen Hsong JM168',specs:'نصف قطر الرأس: SR15|الفتحة: 4 مم|الخامة: صلب معالج حراريا'},
+ {id:'p5',name:'بريمة وسلندر قطر 45 مم',pn:'SB-45-L20',cat:'inj',pic:'screw',quote:true,stock:0,fit:'حسب موديل الماكينة',specs:'القطر: 45 مم|نسبة L/D: 20:1|بيتصنع حسب المقاس'},
+ {id:'p6',name:'حلقة عدم رجوع (تشك رنج) 40 مم',pn:'CR-40',cat:'inj',pic:'ring',price:1250,stock:3,fit:'Haitian 120 إلى 160 طن',specs:'القطر: 40 مم|الخامة: SKD61'},
+ {id:'p7',name:'بلف سولونويد هيدروليك 4WE6 24 فولت',pn:'4WE6E-24DC',cat:'hyd',pic:'valve',price:2800,stock:6,fit:'كل الماكينات بنظام 6 مم',specs:'المقاس: NG6|الجهد: 24 فولت DC|الضغط: حتى 315 بار'},
+ {id:'p8',name:'طقم أويل سيل جاك الإغلاق',pn:'SK-CLAMP-160',cat:'hyd',pic:'seal',price:750,stock:15,fit:'Haitian 160 طن',specs:'المحتوى: 6 قطع|الخامة: NBR وبولي يوريثان'},
+ {id:'p9',name:'كونتاكتور 32 أمبير ملف 220 فولت',pn:'LC1-D32',cat:'elec',pic:'elec',price:620,stock:22,fit:'لوحات كهرباء الماكينات',specs:'التيار: 32 أمبير|الملف: 220 فولت AC'},
+ {id:'p10',name:'كنترولر حرارة REX-C100 مع ريليه',pn:'REX-C100',cat:'elec',pic:'ctrl',price:450,stock:30,fit:'أي سخان مع ثرموكابل J أو K',specs:'المدخل: J أو K|الخرج: ريليه|المقاس: 48×48 مم'},
+ {id:'p11',name:'حساس قرب (بروكسميتي) M18 NPN',pn:'PRX-M18-NPN',cat:'elec',pic:'prox',price:280,stock:2,fit:'حماية الأبواب ومشاوير الإغلاق',specs:'المسافة: 8 مم|الجهد: 10 إلى 30 فولت DC'},
+ {id:'p12',name:'إسطمبة غطاء 28 مم 8 عيون',pn:'MD-CAP28-8C',cat:'mold',pic:'mold',quote:true,stock:0,fit:'ماكينات 120 طن فأكثر',specs:'عدد العيون: 8|التبريد: مياه|بتتصنع حسب العينة'},
+ {id:'p13',name:'حبر طباعة باد أسود للبولي بروبلين',pn:'INK-PP-BK-1KG',cat:'print',pic:'ink',price:900,stock:12,fit:'الطباعة على PP و PE',specs:'الوزن: 1 كيلو|اللون: أسود|مع مقوي'},
+ {id:'p14',name:'باد سيليكون طباعة 60×40 مم',pn:'PAD-6040',cat:'print',pic:'pad',price:320,stock:25,fit:'ماكينات الطباعة باد',specs:'المقاس: 60×40 مم|الصلابة: متوسطة'},
+ {id:'p15',name:'كليشيه صلب للطباعة 100×100 مم',pn:'CL-ST-100',cat:'print',pic:'plate',price:650,stock:9,fit:'بيتحفر حسب التصميم',specs:'المقاس: 100×100 مم|العمق: 20 ميكرون'},
+ {id:'d1',name:'طابعة 3D جاهزة مساحة 220×220×250 مم',pn:'FDM-220',cat:'p3d',pic:'printer',price:14500,stock:4,fit:'المبتدئين والورش والمدارس',specs:'التقنية: FDM|المساحة: 220×220×250 مم|النوزل: 0.4 مم دايركت درايف|السرير: سخن حتى 100 درجة مع تسوية أوتوماتيك'},
+ {id:'d2',name:'طابعة 3D كبيرة 300×300×350 مم CoreXY',pn:'CXY-300',cat:'p3d',pic:'printer',price:26000,stock:2,fit:'الإنتاج الصغير والنماذج الكبيرة',specs:'التقنية: FDM CoreXY|المساحة: 300×300×350 مم|السرعة: حتى 300 مم/ث|النوزل: حتى 300 درجة'},
+ {id:'d3',name:'طابعة 3D صناعية 500×500×500 مم بكابينة',pn:'IND-500',cat:'p3d',pic:'printer',quote:true,stock:0,fit:'المصانع وقطع الغيار الكبيرة',specs:'المساحة: 500×500×500 مم|كابينة مقفولة سخنة|بتتجمع حسب الطلب'},
+ {id:'d4',name:'تصنيع طابعة 3D حسب المواصفات اللي تحددها',pn:'BUILD-3D',cat:'p3d',pic:'build',quote:true,build:true,stock:0,fit:'أي مقاس أو خامة أو استخدام',specs:'المساحة: حسب الطلب|عدد النوزلات: 1 أو 2|ضمان: 6 شهور على التجميع'},
+ {id:'f1',name:'فيلامنت PLA أسود 1.75 مم 1 كيلو',pn:'PLA-175-BK',cat:'fil',pic:'spool',price:750,stock:50,fit:'أي طابعة 1.75 مم',specs:'الخامة: PLA|القطر: 1.75 مم ± 0.02|حرارة الطباعة: 190 إلى 220 درجة'},
+ {id:'f2',name:'فيلامنت PLA أبيض 1.75 مم 1 كيلو',pn:'PLA-175-WH',cat:'fil',pic:'spool',price:750,stock:35,fit:'أي طابعة 1.75 مم',specs:'الخامة: PLA|القطر: 1.75 مم ± 0.02|حرارة الطباعة: 190 إلى 220 درجة'},
+ {id:'f3',name:'فيلامنت PETG شفاف 1.75 مم 1 كيلو',pn:'PETG-175-CL',cat:'fil',pic:'spool',price:850,stock:20,fit:'القطع اللي محتاجة متانة ومقاومة مية',specs:'الخامة: PETG|حرارة الطباعة: 230 إلى 250 درجة|السرير: 70 إلى 80 درجة'},
+ {id:'f4',name:'فيلامنت ABS رمادي 1.75 مم 1 كيلو',pn:'ABS-175-GR',cat:'fil',pic:'spool',price:800,stock:4,fit:'الطابعات المقفولة',specs:'الخامة: ABS|حرارة الطباعة: 230 إلى 260 درجة|يفضل كابينة مقفولة'},
+ {id:'f5',name:'فيلامنت TPU مرن 1.75 مم نص كيلو',pn:'TPU-175-500',cat:'fil',pic:'spool',price:900,stock:10,fit:'الطابعات الدايركت درايف',specs:'الخامة: TPU 95A|الوزن: 500 جرام|السرعة: بطيئة 20 إلى 30 مم/ث'},
+ {id:'r1',name:'فيلامنت PLA ريسيكل ألوان مختلطة 1 كيلو',pn:'RPLA-MIX-1KG',cat:'rfil',pic:'rspool',price:450,stock:30,fit:'النماذج والتجارب والتعليم',specs:'الخامة: PLA معاد تدويره|القطر: 1.75 مم ± 0.05|اللون: بيختلف من بكرة للتانية'},
+ {id:'r2',name:'فيلامنت PETG ريسيكل من الزجاجات 1 كيلو',pn:'RPETG-BTL-1KG',cat:'rfil',pic:'rspool',price:500,stock:18,fit:'القطع العملية',specs:'الخامة: PET معاد تدويره من زجاجات المية|القطر: 1.75 مم ± 0.05|اللون: شفاف مايل للأخضر'},
+ {id:'r3',name:'فيلامنت ABS ريسيكل أسود 1 كيلو',pn:'RABS-BK-1KG',cat:'rfil',pic:'rspool',price:480,stock:12,fit:'الطابعات المقفولة',specs:'الخامة: ABS معاد تدويره|القطر: 1.75 مم ± 0.05'},
+ {id:'p16',name:'مجفف خامات 25 كيلو بمروحة',pn:'HD-25',cat:'aux',pic:'dryer',price:14500,stock:2,fit:'يتركب على أي ماكينة',specs:'السعة: 25 كيلو|الحرارة: حتى 120 درجة'},
+ {id:'p17',name:'زيارة فني صيانة ماكينات حقن',pn:'SRV-VISIT',cat:'svc',pic:'svc',quote:true,stock:0,fit:'القاهرة والعاشر من رمضان و6 أكتوبر',specs:'المدة: حسب العطل|السعر: بعد المعاينة'},
+ {id:'p18',name:'عقد صيانة دورية شهري',pn:'SRV-MONTH',cat:'svc',pic:'svc',quote:true,stock:0,fit:'المصانع',specs:'زيارة كل أسبوعين|تقرير لكل ماكينة'}];
+const GOVS=['القاهرة','الجيزة','الشرقية (العاشر من رمضان)','القليوبية','الإسكندرية','المنوفية','الغربية','الدقهلية','السويس','بورسعيد','الإسماعيلية','أسيوط','سوهاج','المنيا'];
+const NEAR=['القاهرة','الجيزة','الشرقية (العاشر من رمضان)','القليوبية'];
+const FREE=3000,SHIP=75;
+const LS={get(k,d){try{const v=localStorage.getItem('pp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pp_'+k,JSON.stringify(v))}catch(e){}}};
+const S={prods:(()=>{const s=LS.get('prods2',null);if(!s)return JSON.parse(JSON.stringify(SEED));const del=LS.get('del2',[]);SEED.forEach(x=>{if(!s.some(y=>y.id===x.id)&&!del.includes(x.id))s.push(x)});return s})(),
+ cart:LS.get('cart',[]),orders:LS.get('orders',[]),set:(()=>{const s=LS.get('set',{name:'Plastix',wa:'01000000000',vf:'01000000000',ip:'plastix@instapay'});if(!s.name||s.name==='PlastiParts')s.name='Plastix';if(s.ip==='plastiparts@instapay')s.ip='plastix@instapay';return s})(),gov:LS.get('gov','القاهرة'),
+ q:'',f:{cat:'',price:'',stock:false,kind:''},sort:'',tab:'orders',step:1,co:{},img:0,last:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n||0).toLocaleString('ar-EG');
+const money=n=>nf(n)+' ج.م';
+const byId=id=>S.prods.find(p=>p.id===id);
+const catN=k=>(CATS.find(c=>c.k===k)||{}).n||'';
+const save=()=>{LS.set('prods2',S.prods);LS.set('cart',S.cart);LS.set('orders',S.orders);LS.set('set',S.set);LS.set('gov',S.gov)};
+const days=()=>NEAR.includes(S.gov)?'يوم إلى يومين':'2 إلى 4 أيام';
+const dayDate=()=>{const d=new Date();d.setDate(d.getDate()+(NEAR.includes(S.gov)?2:4));return d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})};
+const priceH=p=>p.quote?'<span class="pq">السعر بعرض سعر</span>':`<span class="pr num">${p.opts?'<small style="font-size:13px;font-weight:400">من </small>':''}${nf(p.price)}<sup>ج.م</sup>${p.unit?`<small style="font-size:13px;font-weight:400"> / ${esc(p.unit)}</small>`:''}</span>`;
+const stockH=p=>p.quote?'<span class="stk" style="color:var(--co)">بيتوفر بالطلب</span>':p.stock>5?'<span class="stk ok">متوفر</span>':p.stock>0?`<span class="stk lo">باقي ${nf(p.stock)} بس، اطلب بسرعة</span>`:'<span class="stk lo">غير متوفر حاليا</span>';
+const badgeH=p=>p.build?'<span class="badge b">تصنيع حسب الطلب</span>':(p.cat==='rfil'||p.rec)?'<span class="badge g">ريسيكل</span>':!p.quote&&p.price>=FREE?'<span class="badge">شحن مجاني</span>':'';
+function pc(p,add){return `<div class="pc"><button class="im" data-p="${p.id}" aria-label="${esc(p.name)}" style="border:0;width:100%">${badgeH(p)}${PIC[p.pic]||PIC.svc}</button><div class="bd"><button class="nm" data-p="${p.id}" style="border:0;background:none;padding:0;text-align:start">${esc(p.name)}</button>${p.origin?`<span class="del">${ORG[p.origin]}</span>`:''}${priceH(p)}${p.quote?'':`<span class="del">التوصيل <b>${p.price>=FREE?'مجاني':money(SHIP)}</b> لـ ${esc(S.gov)}</span>`}${stockH(p)}${add?(p.build?'<button class="btn or add" data-build>ابدأ طلب التصنيع</button>':p.quote||!p.stock?`<button class="btn add" data-quote="${p.id}">اطلب عرض سعر</button>`:`<button class="btn or add" data-add="${p.id}">أضف للسلة</button>`):''}</div></div>`}
+function brand(){const n=S.set.name||'Plastix';const m=n.match(/^([A-Z][a-z]+)([A-Z].*)$/)||n.match(/^([A-Za-z]{3,})(ix|ex|ox|ab|ub)$/);$('#storeName').innerHTML=m?esc(m[1])+'<b>'+esc(m[2])+'</b>':esc(n);$('#logoI').textContent=n.trim()[0]||'P';$('#fName').textContent=n;$('#fPhone').textContent='واتساب: '+S.set.wa;document.title=n+' توريدات المصانع';$('#govN').textContent=S.gov}
+function chrome(){$('#sCat').innerHTML='<option value="">كل الأقسام</option>'+CATS.map(c=>`<option value="${c.k}">${c.n}</option>`).join('');
+ $('#nav2').innerHTML=`<button data-go="">الرئيسية</button>${CATS.map(c=>`<button data-cat="${c.k}">${c.n}</button>`).join('')}<button class="hot" data-supply>ابعت قايمة احتياجات مصنعك</button><button data-quote="">اطلب عرض سعر</button><button data-build>تصنيع طابعة 3D</button>`;
+ $('#fCats').innerHTML=CATS.slice(0,7).map(c=>`<button data-cat="${c.k}">${c.n}</button>`).join('');brand();cartN()}
+function cartN(){$('#cartN').textContent=nf(S.cart.reduce((s,c)=>s+c.qty,0))}
+const HERO_OLD=[
+ {c:'s1',h:'قطع غيار مكن الحقن والبثق في مكان واحد',p:'سخانات، ثرموكبلات، نوزلات، هيدروليك وكهرباء. القطعة توصلك المصنع، وتدفع كاش عند الاستلام.',b:'<button class="btn or" data-cat="heat">تسوّق قطع الغيار</button>',svg:'<svg viewBox="0 0 520 250"><rect x="0" y="216" width="520" height="34" style="fill:var(--nav)" opacity=".25"/><rect x="30" y="170" width="440" height="48" rx="6" style="fill:var(--hd)"/><rect x="46" y="96" width="150" height="76" rx="6" style="fill:var(--nav)"/><rect x="58" y="114" width="16" height="50" fill="#8fa8ff"/><rect x="82" y="114" width="70" height="50" rx="3" fill="#5c7cf0"/><g style="fill:var(--or)"><rect x="198" y="118" width="20" height="36"/><rect x="222" y="118" width="20" height="36"/></g><rect x="196" y="126" width="200" height="20" fill="#5c7cf0"/><g style="fill:var(--or)"><rect x="250" y="122" width="22" height="28" rx="3"/><rect x="280" y="122" width="22" height="28" rx="3"/><rect x="310" y="122" width="22" height="28" rx="3"/><rect x="340" y="122" width="22" height="28" rx="3"/></g><rect x="396" y="112" width="60" height="48" rx="5" style="fill:var(--nav)"/><polygon points="404,112 448,112 438,60 414,60" style="fill:var(--hd)"/><rect x="410" y="50" width="32" height="12" rx="3" style="fill:var(--or)"/><rect x="300" y="60" width="70" height="44" rx="5" style="fill:var(--hd)"/><rect x="308" y="68" width="40" height="18" rx="2" fill="#4fd18b"/><circle cx="358" cy="77" r="5" style="fill:var(--or)"/></svg>'},
+ {c:'s2',h:'طابعة 3D بالمقاس اللي محتاجه',p:'طابعات جاهزة من 220 لـ 500 مم، أو بنصنّعلك طابعة بالمساحة والنوزلات والكابينة اللي تحددها.',b:'<button class="btn or" data-build>اطلب تصنيع طابعة</button> <button class="btn" data-cat="p3d">الطابعات الجاهزة</button>',svg:'<svg viewBox="0 0 520 250"><rect x="0" y="222" width="520" height="28" style="fill:var(--or)" opacity=".2"/><g transform="translate(70 10)"><rect x="0" y="0" width="230" height="16" rx="4" fill="#5a1d05"/><rect x="0" y="0" width="16" height="212" fill="#5a1d05"/><rect x="214" y="0" width="16" height="212" fill="#5a1d05"/><rect x="-14" y="206" width="258" height="16" rx="4" fill="#5a1d05"/><rect x="92" y="16" width="44" height="40" rx="4" style="fill:var(--or)"/><path d="M114 56v14" style="stroke:var(--or)" stroke-width="6"/><rect x="40" y="168" width="150" height="10" fill="#5a1d05" opacity=".5"/><path d="M76 168c0-30 20-44 38-70 18 26 38 40 38 70z" style="fill:var(--or)"/></g><g transform="translate(360 120)"><circle cx="60" cy="50" r="56" fill="#5a1d05"/><circle cx="60" cy="50" r="44" style="fill:var(--or)"/><circle cx="60" cy="50" r="16" fill="#5a1d05"/><circle cx="60" cy="50" r="7" fill="#fff"/></g></svg>'},
+ {c:'s3',h:'فيلامنت ريسيكل بنص التمن تقريبا',p:'PLA و PETG و ABS معاد تدويرهم، مناسبين للنماذج والتجارب والتعليم. وكمان فيلامنت جديد بكل الألوان.',b:'<button class="btn or" data-cat="rfil">فيلامنت ريسيكل</button> <button class="btn" data-cat="fil">فيلامنت جديد</button>',svg:'<svg viewBox="0 0 520 250"><rect x="0" y="222" width="520" height="28" fill="#0b7a43" opacity=".2"/>'+[[110,130,80,'#4fd18b'],[260,110,96,'#ff5a1f'],[410,140,70,'#1240e0']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b3d25"/><circle cx="${x}" cy="${y}" r="${r*.78}" style="fill:${c}"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/><circle cx="${x}" cy="${y}" r="${r*.3}" fill="#0b3d25"/><circle cx="${x}" cy="${y}" r="${r*.12}" fill="#fff"/>`).join('')+'</svg>'}];
+const HERO=HEROX(HERO_OLD[0].svg);
+function home(){return homeX({pc,esc,nf,money,days,S,PIC,HERO,FREE})}
+function supplyForm(){supplyFormX({openD,closeD,save,nav,$,S,GOVS,esc})}
+function optsH(p){return optsHX(p,{esc,money})}
+function home_old(){const pick=k=>S.prods.filter(p=>p.cat===k);
+ const cbox=(t,ks,link)=>{const L=ks.flatMap(k=>pick(k)).slice(0,4);return `<div class="card cbox"><h3>${t}</h3><div class="c4">${L.map(p=>`<button data-p="${p.id}"><div class="im">${PIC[p.pic]}</div>${esc(p.name.split(' ').slice(0,3).join(' '))}</button>`).join('')}</div><button class="more" data-cat="${link}">شوف الكل</button></div>`};
+ const shelf=(t,L,link)=>L.length?`<section class="card shelf"><div class="sh"><h2>${t}</h2>${link?`<button class="more" style="padding:0" data-cat="${link}">شوف المزيد</button>`:''}</div><button class="sarr pv" data-sc="-1" aria-label="السابق">‹</button><div class="rowp">${L.map(p=>pc(p)).join('')}</div><button class="sarr nx" data-sc="1" aria-label="التالي">›</button></section>`:'';
+ const inj=['heat','inj','hyd','elec'].flatMap(pick);
+ return `<section class="hero"><div class="slides" id="slides">${HERO.map((h,i)=>`<div class="slide ${h.c}" id="sl${i}"><div><h2>${h.h}</h2><p>${h.p}</p>${h.b}</div>${h.svg}</div>`).join('')}</div><button class="harr pv" data-hs="-1" aria-label="السابق">‹</button><button class="harr nx" data-hs="1" aria-label="التالي">›</button><div class="dots" id="dots">${HERO.map((h,i)=>`<button data-dot="${i}" aria-label="شريحة ${i+1}" aria-current="${i===0}"></button>`).join('')}</div></section>
+ <div class="wrap over"><div class="cgrid">${cbox('قطع غيار مكن الحقن',['heat','inj'],'inj')}${cbox('الكهرباء والهيدروليك',['elec','hyd'],'elec')}${cbox('طابعات 3D وفيلامنت',['p3d','fil'],'p3d')}${cbox('الطباعة على البلاستيك',['print','mold'],'print')}</div>
+ <div class="trust">${[['دفع عند الاستلام','أو فودافون كاش وانستاباي','M3 7h18v12H3zM3 11h18'],['توصيل لحد المصنع',`خلال ${days()} لـ ${S.gov}`,'M2 7h12v9H2zM14 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1'],['شحن مجاني',`للطلبات من ${money(FREE)}`,'M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z'],['مهندس يرد عليك','في الاختيار والمقاسات وعروض الأسعار','M4 5h16v11H8l-4 4z']].map(([b,s,d])=>`<div class="card"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d}"/></svg><span><b>${b}</b><small>${esc(s)}</small></span></div>`).join('')}</div>
+ ${shelf('قطع غيار مكن الحقن والبثق',inj,'heat')}
+ <section class="band"><div><h2>عايز طابعة 3D بمواصفات خاصة؟</h2><p>حدد المساحة ونوع الهيكل وعدد النوزلات والكابينة، والمهندس هيبعتلك التصميم والسعر ومدة التصنيع.</p><button class="btn or" data-build>ابدأ طلب التصنيع</button></div><svg viewBox="0 0 300 160"><rect x="60" y="10" width="180" height="12" rx="3" fill="#8fa8ff"/><rect x="60" y="10" width="12" height="140" fill="#8fa8ff"/><rect x="228" y="10" width="12" height="140" fill="#8fa8ff"/><rect x="48" y="146" width="204" height="12" rx="3" fill="#8fa8ff"/><rect x="134" y="22" width="32" height="28" rx="3" style="fill:var(--or)"/><path d="M100 60h100v80H100z" fill="none" style="stroke:var(--or)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="150" y="104" text-anchor="middle" fill="#fff" font-size="15">؟ × ؟ × ؟</text></svg></section>
+ ${shelf('فيلامنت جديد',pick('fil'),'fil')}${shelf('فيلامنت ريسيكل بسعر أقل',pick('rfil'),'rfil')}${shelf('طابعات 3D',pick('p3d'),'p3d')}${shelf('الطباعة على البلاستيك والإسطمبات',[...pick('print'),...pick('mold')],'print')}${shelf('معدات مساعدة وصيانة',[...pick('aux'),...pick('svc')],'svc')}
+ <p class="sample">المنتجات والأسعار ومدد التوصيل اللي هنا تجريبية عشان تشوف شكل الموقع.</p></div>`}
+function listView(){const q=S.q.trim().toLowerCase(),f=S.f;let L=S.prods.filter(p=>(!f.cat||p.cat===f.cat)&&(!q||(p.name+' '+p.pn+' '+p.fit+' '+catN(p.cat)).toLowerCase().includes(q))&&(!f.stock||(!p.quote&&p.stock>0))&&(!f.kind||(f.kind==='fixed'?!p.quote:p.quote))&&(!f.org||p.origin===f.org||p.origin==='both'));
+ if(f.price){const [a,b]=f.price.split('-').map(Number);L=L.filter(p=>!p.quote&&p.price>=a&&(!b||p.price<b))}
+ if(S.sort==='lo')L.sort((a,b)=>(a.quote?1e9:a.price)-(b.quote?1e9:b.price));if(S.sort==='hi')L.sort((a,b)=>(b.quote?-1:b.price)-(a.quote?-1:a.price));if(S.sort==='stock')L.sort((a,b)=>b.stock-a.stock);
+ const counts=k=>S.prods.filter(p=>p.cat===k).length;
+ const title=S.q?`«${esc(S.q)}»`:f.cat?catN(f.cat):'كل المنتجات';
+ return `<div class="wrap"><div class="crumbs"><button data-go="">الرئيسية</button>›<span>${f.cat?catN(f.cat):'نتايج البحث'}</span></div>
+ <div class="card rhead"><span><b class="num">${nf(L.length)}</b> نتيجة ${S.q?'لـ ':'في '}<b style="color:var(--or)">${title}</b></span><label>الترتيب: <select id="sort"><option value="">الأحدث</option><option value="lo" ${S.sort==='lo'?'selected':''}>السعر: الأقل الأول</option><option value="hi" ${S.sort==='hi'?'selected':''}>السعر: الأعلى الأول</option><option value="stock" ${S.sort==='stock'?'selected':''}>المتوفر الأول</option></select></label></div>
+ <div class="lay"><aside class="card side"><h3>القسم</h3><button class="f" data-fc="" aria-pressed="${!f.cat}">كل الأقسام</button>${CATS.map(c=>`<button class="f" data-fc="${c.k}" aria-pressed="${f.cat===c.k}">${c.n} <small style="color:var(--mut)">(${nf(counts(c.k))})</small></button>`).join('')}
+ <h3>السعر</h3>${[['','أي سعر'],['0-500','أقل من 500 ج.م'],['500-1000','500 إلى 1,000 ج.م'],['1000-5000','1,000 إلى 5,000 ج.م'],['5000-0','أكتر من 5,000 ج.م']].map(([v,t])=>`<label><input type="radio" name="fp" value="${v}" ${f.price===v?'checked':''}>${t}</label>`).join('')}
+ <h3>المنشأ</h3>${[['','الكل'],['local','تصنيع محلي'],['import','مستورد']].map(([v,t])=>`<label><input type="radio" name="fo" value="${v}" ${(f.org||'')===v?'checked':''}>${t}</label>`).join('')}
+ <h3>التوفر</h3><label><input type="checkbox" id="fs" ${f.stock?'checked':''}>المتوفر في المخزن بس</label>
+ <h3>نوع السعر</h3>${[['','الكل'],['fixed','سعر ثابت'],['quote','بعرض سعر']].map(([v,t])=>`<label><input type="radio" name="fk" value="${v}" ${f.kind===v?'checked':''}>${t}</label>`).join('')}
+ <button class="btn w" style="margin-top:12px" data-clear>امسح الفلاتر</button></aside>
+ <div><div class="rgrid">${L.length?L.map(p=>pc(p,1)).join(''):`<div class="card empty" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">مفيش نتايج</b>جرّب كلمة تانية أو شيل الفلاتر، أو <button class="lk" data-quote="">اطلب عرض سعر للقطعة اللي محتاجها</button>.</div>`}</div></div></div></div>`}
+function picViews(p){const base=PIC[p.pic]||PIC.svc;return [base,base.replace('<svg ','<svg style="transform:scaleX(-1)" '),base.replace('viewBox="0 0 120 90"','viewBox="25 15 70 55"')]}
+function zoomD(){const p=byId(decodeURIComponent(location.hash.slice(1)).slice(2));if(!p)return;const v=picViews(p),z=S.zm||1,im=Math.min(S.img,2);
+ openD(`<h2 style="margin:0 0 10px;font-size:20px;padding-inline-end:52px">${esc(p.name)}</h2><div class="zm" id="zm"><div style="width:${z*100}%">${v[im]}</div></div><div class="zc"><button class="btn" data-zz="-1" aria-label="صغّر" ${z<=1?'disabled':''}>−</button><span class="num">${nf(z*100)}٪</span><button class="btn" data-zz="1" aria-label="كبّر" ${z>=4?'disabled':''}>+</button><span style="flex:1"></span>${v.map((x,i)=>`<button class="zt" data-zimg="${i}" aria-pressed="${i===im}" aria-label="صورة ${i+1}">${x}</button>`).join('')}</div>`);
+ const zm=$('#zm');zm.scrollTop=(zm.scrollHeight-zm.clientHeight)/2;zm.scrollLeft=-(zm.scrollWidth-zm.clientWidth)/2}
+function productView(id){const p=byId(id);if(!p)return `<div class="wrap"><div class="card empty" style="margin-top:20px">المنتج ده مش موجود. <button class="lk" data-go="">ارجع للرئيسية</button></div></div>`;
+ const views=picViews(p);const im=Math.min(S.img,2);
+ const specs=(p.specs||'').split('|').filter(Boolean).map(s=>{const [a,...b]=s.split(':');return [a,b.join(':')]});
+ const sim=S.prods.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(S.prods.filter(x=>x.cat!==p.cat&&x.id!==p.id).slice(0,4)).slice(0,10);
+ const qopts=Array.from({length:Math.min(10,Math.max(1,p.stock))},(_,i)=>`<option>${i+1}</option>`).join('');
+ return `<div class="wrap"><div class="crumbs"><button data-go="">الرئيسية</button>›<button data-cat="${p.cat}">${catN(p.cat)}</button>›<span>${esc(p.pn)}</span></div>
+ <div class="card pp"><div class="gal"><div class="th">${views.map((v,i)=>`<button data-img="${i}" aria-pressed="${i===im}" aria-label="صورة ${i+1}">${v}</button>`).join('')}</div><button class="mn" data-zoom aria-label="كبّر الصورة">${views[im]}<span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button></div>
+ <div class="info"><h1>${esc(p.name)}</h1><div class="pn">رقم القطعة: <span class="num" dir="ltr">${esc(p.pn)}</span> · <button class="lk" data-cat="${p.cat}">${catN(p.cat)}</button></div><hr>
+ ${p.quote?'<div class="pq" style="font-size:22px">السعر بعرض سعر حسب المقاس والكمية</div>':`<div class="bp num">${p.opts?'<small style="font-size:15px">من </small>':''}${nf(p.price)} <small style="font-size:15px">ج.م${p.unit?' / '+esc(p.unit):''}</small></div><div style="font-size:14px;color:var(--mut)">الأسعار شاملة الضريبة</div>`}<hr>
+ <b>مناسب لـ</b><p style="margin:4px 0 12px">${esc(p.fit)}</p>${p.origin?`<b>المنشأ</b><p style="margin:4px 0 12px">${ORG[p.origin]}${p.opts?'، اختار النوع من صندوق الشراء':''}</p>`:''}
+ <table class="sp">${specs.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>
+ <hr><b>عن المنتج</b><ul><li>${p.about?esc(p.about):p.cat==='rfil'?'فيلامنت معاد تدويره، اللون والتشطيب ممكن يختلفوا شوية من بكرة للتانية.':p.cat==='fil'?'بكرة متلفوفة منتظم ومتغلفة فاكيوم مع أكياس سيليكا.':p.cat==='p3d'?'بتتسلم متجمعة ومتظبطة، مع تدريب على التشغيل.':'قطعة متفحوصة قبل الشحن، وبنأكد المقاس معاك قبل ما نبعت.'}</li><li>لو مش متأكد من المقاس، ابعت صورة القطعة القديمة على الواتساب.</li><li>استرجاع خلال 14 يوم لو القطعة مش مناسبة وهي بحالتها.</li></ul></div>
+ <aside class="buy">${p.quote?`<div class="pq" style="font-size:19px">السعر بعرض سعر</div><p style="font-size:14px;color:var(--mut)">ابعت المواصفات والكمية، وهنرد عليك بالسعر ومدة التوريد.</p>${p.build?'<button class="btn or" data-build>ابدأ طلب التصنيع</button>':`<button class="btn or" data-quote="${p.id}">اطلب عرض سعر</button>`}`:`<div class="bp num">${p.opts?'<small style="font-size:14px">من </small>':''}${nf(p.price)} <small style="font-size:14px">ج.م${p.unit?' / '+esc(p.unit):''}</small></div><p style="font-size:14px;margin:6px 0">التوصيل <b>${p.price>=FREE?'مجاني':money(SHIP)}</b> يوم <b>${dayDate()}</b><br><button class="lk" data-gov>التوصيل لـ ${esc(S.gov)}</button></p>${optsH(p)}${stockH(p)}${p.stock>0?`<label style="display:block;margin-top:8px;font-size:14px">الكمية<select id="qty">${qopts}</select></label><button class="btn or" data-add="${p.id}">أضف للسلة</button><button class="btn co" data-buy="${p.id}">اشتري دلوقتي</button>`:`<button class="btn or" style="margin-top:10px" data-quote="${p.id}">اطلب توفيرها</button>`}`}
+ <dl><dt>البيع والشحن</dt><dd>${esc(S.set.name)}</dd><dt>الدفع</dt><dd>كاش، فودافون كاش، انستاباي</dd><dt>الاسترجاع</dt><dd>خلال 14 يوم</dd></dl></aside></div>
+ ${sim.length?`<section class="card shelf"><div class="sh"><h2>منتجات ممكن تحتاجها كمان</h2></div><button class="sarr pv" data-sc="-1" aria-label="السابق">‹</button><div class="rowp">${sim.map(x=>pc(x)).join('')}</div><button class="sarr nx" data-sc="1" aria-label="التالي">›</button></section>`:''}</div>`}
+function lines(){return S.cart.map((c,i)=>({...c,i,p:byId(c.id)})).filter(c=>c.p&&!c.p.quote).map(c=>({...c,pr:pp(c.p,c.o),on:c.p.opts&&c.p.opts[c.o||0]?c.p.opts[c.o||0].n:''}))}
+function totals(){const L=lines();const sub=L.reduce((s,c)=>s+c.qty*c.pr,0);const ship=sub?(sub>=FREE?0:SHIP):0;return {L,sub,ship,tot:sub+ship,n:L.reduce((s,c)=>s+c.qty,0)}}
+function cartView(){const T=totals();if(!T.L.length)return `<div class="wrap"><div class="card cl" style="margin-top:16px"><h1>سلة المشتريات فاضية</h1><p>دوّر على القطعة اللي محتاجها أو اتفرج على الأقسام.</p><button class="btn or" data-go="">كمّل تسوق</button></div></div>`;
+ const left=FREE-T.sub;
+ return `<div class="wrap"><div class="cartg"><div class="card cl"><h1>سلة المشتريات</h1><div style="text-align:end;color:var(--mut);font-size:14px">السعر</div>
+ ${T.L.map(c=>`<div class="ci"><button class="im" data-p="${c.id}" style="border:0" aria-label="${esc(c.p.name)}">${PIC[c.p.pic]}</button><div><button class="lk" data-p="${c.id}" style="color:var(--ink);font-size:16px;text-align:start">${esc(c.p.name)}</button>${c.on?`<div class="del">النوع: <b>${esc(c.on)}</b></div>`:''}<div>${stockH(c.p)}</div><div class="del">رقم القطعة ${esc(c.p.pn)}</div><div class="ctl"><label>الكمية <select data-qty="${c.i}">${Array.from({length:Math.max(c.qty,Math.min(10,c.p.stock))},(_,i)=>`<option ${i+1===c.qty?'selected':''}>${i+1}</option>`).join('')}</select></label>|<button class="lk" data-rm="${c.i}">مسح</button></div></div><div class="pr num">${nf(c.pr*c.qty)}<sup>ج.م</sup></div></div>`).join('')}
+ <div style="text-align:end;font-size:18px;margin-top:12px">المجموع (${nf(T.n)} منتج): <b class="num">${money(T.sub)}</b></div></div>
+ <aside class="card sbox">${left>0?`<div style="font-size:14px">ضيف بـ <b class="num">${money(left)}</b> كمان والشحن يبقى مجاني</div><div class="prog"><i style="width:${Math.min(100,T.sub/FREE*100)}%"></i></div>`:'<div style="font-size:14px;color:var(--ok)">طلبك عليه شحن مجاني</div><div class="prog"><i style="width:100%"></i></div>'}
+ <div style="font-size:18px;margin:10px 0">المجموع (${nf(T.n)} منتج): <b class="num">${money(T.sub)}</b></div><button class="btn or w" data-go="checkout">كمّل لإتمام الطلب</button></aside></div></div>`}
+const PAYN={cod:'كاش عند الاستلام',wallet:'تحويل فودافون كاش أو انستاباي',wa:'واتساب',card:'أونلاين'};
+function checkoutView(){const T=totals();if(!T.L.length)return cartView();const st=S.step,c=S.co;
+ const sumBox=`<aside class="card sbox">${st===3?'<button class="btn or w" data-place>تأكيد الطلب</button><p style="font-size:13px;color:var(--mut);text-align:center">بتأكيد الطلب انت موافق على شروط البيع والاسترجاع.</p>':''}<h3 style="margin:0 0 8px">ملخص الطلب</h3><div class="sum"><span>المنتجات:</span><span class="num">${money(T.sub)}</span></div><div class="sum"><span>الشحن:</span><span class="num">${T.ship?money(T.ship):'مجاني'}</span></div><div class="sum t"><span>الإجمالي:</span><span class="num">${money(T.tot)}</span></div></aside>`;
+ let body='';
+ if(st===1)body=`<form class="card sec" id="f1"><h2>1. عنوان التوصيل</h2><div class="g2"><label class="fld"><span>الاسم أو اسم المصنع</span><input id="cName" value="${esc(c.name||'')}" autocomplete="name"></label><label class="fld"><span>رقم الموبايل</span><input id="cPhone" type="tel" inputmode="tel" value="${esc(c.phone||'')}" autocomplete="tel" placeholder="01012345678"></label></div><div class="g2"><label class="fld"><span>المحافظة</span><select id="cGov">${GOVS.map(g=>`<option ${g===(c.gov||S.gov)?'selected':''}>${g}</option>`).join('')}</select></label><label class="fld"><span>المنطقة الصناعية أو الحي</span><input id="cArea" value="${esc(c.area||'')}" placeholder="المنطقة الصناعية B1"></label></div><label class="fld"><span>العنوان بالتفصيل</span><input id="cAddr" value="${esc(c.addr||'')}" autocomplete="street-address" placeholder="رقم القطعة أو الشارع وأقرب علامة"></label><div class="err" id="err"></div><button class="btn or">استخدم العنوان ده</button></form>`;
+ else body=`<div class="card sec"><h2 style="display:flex;justify-content:space-between">1. عنوان التوصيل <button class="lk" data-step="1">تغيير</button></h2><div>${esc(c.name)} · <span class="num">${esc(c.phone)}</span><br>${esc(c.gov)} · ${esc(c.area)} · ${esc(c.addr)}</div></div>`;
+ if(st===2)body+=`<form class="card sec" id="f2"><h2>2. طريقة الدفع</h2><div class="pay">
+ <label><input type="radio" name="pay" value="cod" ${(c.pay||'cod')==='cod'?'checked':''}><span><b>كاش عند الاستلام</b><small>تدفع للمندوب لما الطلب يوصلك.</small></span></label>
+ <label><input type="radio" name="pay" value="wallet" ${c.pay==='wallet'?'checked':''}><span><b>فودافون كاش أو انستاباي</b><small>تحوّل على ${esc(S.set.vf)} أو ${esc(S.set.ip)} وتكتب رقم العملية.</small></span></label>
+ <label><input type="radio" name="pay" value="wa" ${c.pay==='wa'?'checked':''}><span><b>ابعت الطلب على واتساب</b><small>نكمّل معاك الاتفاق والدفع في المحادثة.</small></span></label>
+ <label><input type="radio" name="pay" value="card" ${c.pay==='card'?'checked':''}><span><b>فيزا أو ميزة أونلاين</b><small>في النموذج ده الطلب بيتسجل بس، والدفع الأونلاين هيشتغل لما نوصّل شركة الدفع.</small></span></label></div>
+ <div id="wb" style="display:${c.pay==='wallet'?'block':'none'}"><div class="note">حوّل <b class="num">${money(T.tot)}</b> وبعدين اكتب رقم العملية أو آخر 4 أرقام من الرقم اللي حوّلت منه.</div><label class="fld"><span>رقم العملية</span><input id="cRef" value="${esc(c.ref||'')}"></label></div>
+ <div class="err" id="err"></div><button class="btn or">استخدم طريقة الدفع دي</button></form>`;
+ else if(st===3)body+=`<div class="card sec"><h2 style="display:flex;justify-content:space-between">2. طريقة الدفع <button class="lk" data-step="2">تغيير</button></h2><div>${PAYN[c.pay]}${c.ref?' · عملية '+esc(c.ref):''}</div></div>`;
+ if(st===3)body+=`<div class="card sec"><h2>3. راجع المنتجات والتوصيل</h2><div style="color:var(--ok);font-weight:700;margin-bottom:8px">التوصيل المتوقع: ${dayDate()}</div>${T.L.map(x=>`<div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div style="width:56px;height:56px;background:var(--coS);border-radius:8px;display:grid;place-items:center;flex:none"><div style="width:80%;color:var(--co)">${PIC[x.p.pic]}</div></div><div style="flex:1">${esc(x.p.name)}<div class="del">${x.on?esc(x.on)+' · ':''}الكمية ${nf(x.qty)}</div></div><b class="num">${money(x.pr*x.qty)}</b></div>`).join('')}<button class="btn or" style="margin-top:12px" data-place>تأكيد الطلب</button></div>`;
+ return `<div class="wrap"><div class="steps"><span class="${st===1?'on':''}">العنوان</span><span class="${st===2?'on':''}">الدفع</span><span class="${st===3?'on':''}">المراجعة</span></div><div class="cartg" style="margin-top:0"><div>${body}</div>${sumBox}</div></div>`}
+function waText(o){if(o.type==='supply')return `طلب توريد ${o.id}\nالمصنع: ${o.co}\n${o.items}\nمطلوب قبل: ${o.due||'-'} · ${o.pref}\n${o.name} - ${o.phone}`;if(o.type==='build')return `طلب تصنيع طابعة 3D ${o.id}\nالمساحة: ${o.size}\nالهيكل: ${o.frame}\n${o.noz} · ${o.temp}\nكابينة: ${o.enc} · الكمية: ${o.qty}\n${o.use||''}\n${o.name} - ${o.phone}`;return o.type==='quote'?`طلب عرض سعر ${o.id}\n${o.item} × ${o.qty}\nالماكينة: ${o.mac||'-'}\n${o.note||''}\n${o.name} - ${o.phone}`:`طلب جديد ${o.id}\n${o.lines.map(l=>`${l.name} × ${l.qty}`).join('\n')}\nالإجمالي: ${o.total} ج.م\n${o.name} - ${o.phone}\n${o.gov} - ${o.addr}`}
+function doneView(){const o=S.last;if(!o)return home();const wa='https://wa.me/2'+S.set.wa+'?text='+encodeURIComponent(waText(o));
+ return `<div class="wrap"><div class="card done"><div class="okc">✓</div><h1 style="margin:0 0 8px">${o.type==='supply'?'قايمة التوريد وصلتنا':o.type==='build'?'طلب التصنيع وصلنا':o.type==='quote'?'طلب التسعير وصلنا':'شكرا، طلبك اتسجل'}</h1><p style="font-size:18px">رقم ${o.type==='order'?'الأوردر':'الطلب'}: <b class="num">${o.id}</b></p><p style="color:var(--mut)">${o.type==='supply'?'هنراجع القايمة ونبعتلك عرض سعر كامل على '+esc(o.phone)+' خلال 24 ساعة.':o.type==='build'?'المهندس هيكلمك على '+esc(o.phone)+' يراجع معاك المواصفات ويبعتلك التصميم والسعر ومدة التصنيع.':o.type==='quote'?'هنكلمك على '+esc(o.phone)+' بالسعر ومدة التوريد.':o.pay==='wallet'?'هنراجع التحويل ونأكدلك الطلب على '+esc(o.phone)+'. التوصيل المتوقع '+dayDate()+'.':'هنكلمك على '+esc(o.phone)+' نأكد معاد التوصيل. التوصيل المتوقع '+dayDate()+'. الدفع: '+PAYN[o.pay]+'.'}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn or" href="${wa}" target="_blank" rel="noopener">${o.pay==='wa'?'ابعت الطلب على واتساب':'تابع على واتساب'}</a><button class="btn" data-go="">كمّل تسوق</button></div></div></div>`}
+function adminView(){const O=S.orders.filter(o=>o.type==='order'),Q=S.orders.filter(o=>o.type==='quote'),B=S.orders.filter(o=>o.type==='build'),U=S.orders.filter(o=>o.type==='supply');
+ const stats=`<div class="stats"><div class="card"><small>طلبات توريد للمصانع</small><b class="num">${nf(U.filter(o=>o.status!=='ok').length)}</b></div><div class="card"><small>طلبات مفتوحة</small><b class="num">${nf(O.filter(o=>o.status!=='ok').length)}</b></div><div class="card"><small>طلبات تسعير مفتوحة</small><b class="num">${nf(Q.filter(o=>o.status!=='ok').length)}</b></div><div class="card"><small>طلبات تصنيع طابعات</small><b class="num">${nf(B.filter(o=>o.status!=='ok').length)}</b></div><div class="card"><small>إجمالي المبيعات</small><b class="num">${money(O.reduce((s,o)=>s+o.total,0))}</b></div><div class="card"><small>منتجات ناقصة</small><b class="num">${nf(S.prods.filter(p=>!p.quote&&p.stock<=5).length)}</b></div></div>`;
+ const st=o=>`<span class="st ${o.status}">${{new:'جديد',wait:'مستني مراجعة التحويل',ok:'اتقفل'}[o.status]}</span>`;
+ const dt=t=>new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ const tbl=(h,rows,empty)=>rows.length?`<div class="card tw"><table class="t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="card empty">${empty}</div>`;
+ let b='';const T=S.tab;
+ if(T==='orders')b=tbl(['الرقم','العميل','المنتجات','الدفع','الإجمالي','الحالة',''],O.map(o=>`<tr><td class="num">${o.id}<br><small style="color:var(--mut)">${dt(o.t)}</small></td><td>${esc(o.name)}<br><small class="num">${esc(o.phone)}</small><br><small>${esc(o.gov)}</small></td><td>${o.lines.map(l=>esc(l.name)+' × '+l.qty).join('<br>')}</td><td>${PAYN[o.pay]}${o.ref?'<br><small>عملية: '+esc(o.ref)+'</small>':''}</td><td class="num">${money(o.total)}</td><td>${st(o)}</td><td>${o.status!=='ok'?`<button class="btn" data-close-o="${o.id}">اتقفل</button>`:''}</td></tr>`),'لسه مفيش طلبات. جرّب تعمل طلب من المتجر وهيظهر هنا.');
+ if(T==='quotes')b=tbl(['الرقم','العميل','القطعة','الماكينة','الكمية','الحالة',''],Q.map(o=>`<tr><td class="num">${o.id}<br><small style="color:var(--mut)">${dt(o.t)}</small></td><td>${esc(o.name)}<br><small class="num">${esc(o.phone)}</small></td><td>${esc(o.item)}${o.note?'<br><small>'+esc(o.note)+'</small>':''}</td><td>${esc(o.mac||'—')}</td><td class="num">${o.qty}</td><td>${st(o)}</td><td>${o.status!=='ok'?`<button class="btn" data-close-o="${o.id}">اتبعت السعر</button>`:''}</td></tr>`),'لسه مفيش طلبات تسعير.');
+ if(T==='builds')b=tbl(['الرقم','العميل','المواصفات','الاستخدام','الميزانية','الحالة',''],B.map(o=>`<tr><td class="num">${o.id}<br><small style="color:var(--mut)">${dt(o.t)}</small></td><td>${esc(o.name)}<br><small class="num">${esc(o.phone)}</small></td><td>${esc(o.size)}<br><small>${esc(o.frame)} · ${esc(o.noz)} · ${esc(o.temp)} · كابينة: ${esc(o.enc)} · الكمية ${o.qty}</small>${o.note?'<br><small>'+esc(o.note)+'</small>':''}</td><td>${esc(o.use||'—')}</td><td class="num">${o.budget?money(o.budget):'—'}</td><td>${st(o)}</td><td>${o.status!=='ok'?`<button class="btn" data-close-o="${o.id}">اتبعت العرض</button>`:''}</td></tr>`),'لسه مفيش طلبات تصنيع.');
+ if(T==='supplies')b=tbl(['الرقم','المصنع','الأصناف','مطلوب قبل','التفضيل','الحالة',''],U.map(o=>`<tr><td class="num">${o.id}<br><small style="color:var(--mut)">${dt(o.t)}</small></td><td>${esc(o.co)}<br><small>${esc(o.name)}</small><br><small class="num">${esc(o.phone)}</small><br><small>${esc(o.gov)}</small></td><td style="white-space:pre-line;min-width:220px">${esc(o.items)}</td><td class="num">${esc(o.due||'—')}</td><td>${esc(o.pref)}${o.inv?'<br><small>محتاج فاتورة ضريبية</small>':''}</td><td>${st(o)}</td><td>${o.status!=='ok'?`<button class="btn" data-close-o="${o.id}">اتبعت العرض</button>`:''}</td></tr>`),'لسه مفيش طلبات توريد. جرّب «ابعت قايمة احتياجات مصنعك» من المتجر.');
+ if(T==='products')b=`<button class="btn or" data-edit="" style="margin-bottom:12px">+ منتج جديد</button>`+tbl(['المنتج','القسم','السعر','المخزون',''],S.prods.map(p=>`<tr><td>${esc(p.name)}<br><small class="num" style="color:var(--mut)">${esc(p.pn)}</small></td><td>${catN(p.cat)}</td><td class="num">${p.quote?'عرض سعر':money(p.price)}</td><td class="num">${p.quote?'—':nf(p.stock)}</td><td style="white-space:nowrap"><button class="btn" data-edit="${p.id}">تعديل</button> <button class="btn" data-del="${p.id}">مسح</button></td></tr>`),'');
+ if(T==='settings')b=`<form class="card sec" id="setF" style="max-width:620px"><label class="fld"><span>اسم المتجر</span><input id="sName" value="${esc(S.set.name)}"></label><div class="g2"><label class="fld"><span>رقم الواتساب</span><input id="sWa" value="${esc(S.set.wa)}"></label><label class="fld"><span>رقم فودافون كاش</span><input id="sVf" value="${esc(S.set.vf)}"></label></div><label class="fld"><span>عنوان انستاباي</span><input id="sIp" value="${esc(S.set.ip)}"></label><button class="btn co">حفظ</button> <button type="button" class="btn" data-look>غيّر الشكل والألوان</button> <button type="button" class="btn" data-reset>رجّع البيانات التجريبية</button></form>`;
+ return `<div class="wrap adm"><h1 style="font-size:clamp(26px,3vw,34px);margin:0">لوحة الإدارة</h1><p class="sample" style="margin:4px 0 0">في النموذج ده البيانات بتتحفظ على المتصفح ده بس. في النسخة الحقيقية هتتحفظ أونلاين وتوصلك على تليجرام.</p>
+ <div class="tabs">${[['orders','الطلبات'],['supplies','طلبات التوريد'],['quotes','طلبات التسعير'],['builds','طلبات التصنيع'],['products','المنتجات'],['settings','الإعدادات']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${T===k}">${n}</button>`).join('')}</div>${stats}${b}</div>`}
+function route(){const h=decodeURIComponent(location.hash.slice(1));let html;
+ if(!h)html=home();else if(h==='cart')html=cartView();else if(h==='checkout')html=checkoutView();else if(h==='admin')html=adminView();else if(h==='done')html=doneView();else if(h==='search')html=listView();
+ else if(h.startsWith('cat-')){S.f.cat=h.slice(4);S.q='';html=listView()}else if(h.startsWith('p-'))html=productView(h.slice(2));else html=home();
+ $('#view').innerHTML=html;bindView()}
+function nav(h){S.img=0;if(location.hash.slice(1)===h)route();else location.hash=h;scrollTo(0,0)}
+function bindView(){const so=$('#sort');if(so)so.onchange=e=>{S.sort=e.target.value;route()};
+ document.querySelectorAll('input[name=fp]').forEach(r=>r.onchange=()=>{S.f.price=r.value;route()});
+ document.querySelectorAll('input[name=fk]').forEach(r=>r.onchange=()=>{S.f.kind=r.value;route()});
+ document.querySelectorAll('input[name=fo]').forEach(r=>r.onchange=()=>{S.f.org=r.value;route()});
+ const fs=$('#fs');if(fs)fs.onchange=()=>{S.f.stock=fs.checked;route()};
+ document.querySelectorAll('select[data-qty]').forEach(s=>s.onchange=()=>{const c=S.cart[+s.dataset.qty];if(c)c.qty=+s.value;save();cartN();route()});
+ const f1=$('#f1');if(f1)f1.onsubmit=e=>{e.preventDefault();const v=k=>$('#'+k).value.trim();if(!v('cName')||!/^01\d{9}$/.test(v('cPhone'))||!v('cAddr')){$('#err').textContent='اكتب الاسم ورقم موبايل صح من 11 رقم يبدأ بـ 01 والعنوان';return}Object.assign(S.co,{name:v('cName'),phone:v('cPhone'),gov:v('cGov'),area:v('cArea'),addr:v('cAddr')});S.gov=S.co.gov;save();brand();S.step=2;route();scrollTo(0,0)};
+ const f2=$('#f2');if(f2){f2.addEventListener('change',()=>{$('#wb').style.display=f2.pay.value==='wallet'?'block':'none'});f2.onsubmit=e=>{e.preventDefault();const p=f2.pay.value,ref=$('#cRef').value.trim();if(p==='wallet'&&!ref){$('#err').textContent='اكتب رقم عملية التحويل';return}Object.assign(S.co,{pay:p,ref:p==='wallet'?ref:''});S.step=3;route()}}
+ const sf=$('#setF');if(sf)sf.onsubmit=e=>{e.preventDefault();S.set={name:$('#sName').value.trim()||'Plastix',wa:$('#sWa').value.trim(),vf:$('#sVf').value.trim(),ip:$('#sIp').value.trim()};save();brand();flash('اتحفظ')};
+ const sl=$('#slides');clearInterval(window.__hs);if(sl){const idx=()=>Math.round(Math.abs(sl.scrollLeft)/Math.max(1,sl.clientWidth));sl.onscroll=()=>{const i=idx();document.querySelectorAll('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};window.__hs=setInterval(()=>{if(!document.getElementById('slides')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;goSlide((idx()+1)%HERO.length)},7000)}}
+function goSlide(i){const sl=$('#slides');if(sl)sl.scrollTo({left:-i*sl.clientWidth})}
+function flash(t){let f=$('#flash');if(!f){f=document.createElement('div');f.id='flash';f.setAttribute('role','status');f.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f1424;color:#fff;padding:12px 20px;border-radius:10px;z-index:60;font-size:15px;box-shadow:0 6px 20px #0004';document.body.appendChild(f)}f.textContent=t;f.style.display='block';clearTimeout(f.t);f.t=setTimeout(()=>f.style.display='none',2000)}
+function addCart(id,n,o){o=o||0;const p=byId(id);if(!p||p.quote||!p.stock)return;const c=S.cart.find(x=>x.id===id&&(x.o||0)===o);if(c)c.qty=Math.min(p.stock,c.qty+n);else S.cart.push({id,o,qty:Math.min(p.stock,n)});save();cartN()}
+function openD(h){$('#dlgBody').innerHTML=h;$('#dlg').classList.add('on');const i=$('#dlgBody input');if(i)i.focus()}
+function closeD(){$('#dlg').classList.remove('on')}
+function addedD(p){openD(`<div style="display:flex;gap:14px;align-items:center"><div style="width:80px;height:80px;background:var(--coS);border-radius:8px;display:grid;place-items:center;flex:none"><div style="width:80%;color:var(--co)">${PIC[p.pic]}</div></div><div><b style="color:var(--ok);font-size:18px">اتضافت للسلة</b><div>${esc(p.name)}</div></div></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn or" data-go="cart">روح للسلة (${nf(totals().n)})</button><button class="btn" data-close>كمّل تسوق</button></div>`)}
+function quoteForm(id){const p=id?byId(id):null;openD(`<h2 style="margin:0 0 4px;font-size:24px">طلب عرض سعر</h2><p style="color:var(--mut);margin:0 0 14px">${p?esc(p.name):'اكتب القطعة اللي محتاجها وموديل الماكينة'}</p><form id="qf"><div class="g2"><label class="fld"><span>اسمك أو اسم المصنع</span><input id="qName"></label><label class="fld"><span>رقم الموبايل</span><input id="qPhone" type="tel" inputmode="tel"></label></div><label class="fld"><span>القطعة المطلوبة</span><input id="qItem" value="${p?esc(p.name):''}"></label><div class="g2"><label class="fld"><span>ماركة وموديل الماكينة</span><input id="qMac" placeholder="Haitian MA1600"></label><label class="fld"><span>الكمية</span><input id="qQty" type="number" min="1" value="1"></label></div><label class="fld"><span>تفاصيل أو مقاسات</span><textarea id="qNote" placeholder="القطر، الطول، رقم القطعة القديمة"></textarea></label><div class="err" id="qErr"></div><button class="btn or w">ابعت طلب التسعير</button></form>`);
+ $('#qf').onsubmit=e=>{e.preventDefault();const v=k=>$('#'+k).value.trim();if(!v('qName')||!/^01\d{9}$/.test(v('qPhone'))||!v('qItem')){$('#qErr').textContent='اكتب اسمك ورقم موبايل صح من 11 رقم والقطعة المطلوبة';return}
+  const o={id:'Q'+(1000+S.orders.length+1),type:'quote',t:Date.now(),name:v('qName'),phone:v('qPhone'),item:v('qItem'),mac:v('qMac'),qty:+v('qQty')||1,note:v('qNote'),status:'new'};S.orders.unshift(o);save();closeD();S.last=o;nav('done')}}
+function buildForm(){const sel=(id,opts)=>`<select id="${id}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+ openD(`<h2 style="margin:0 0 4px;font-size:24px">طلب تصنيع طابعة 3D</h2><p style="color:var(--mut);margin:0 0 14px">حدد المواصفات اللي محتاجها، وهنبعتلك التصميم والسعر ومدة التصنيع.</p><form id="bf">
+ <div class="g2"><label class="fld"><span>اسمك أو اسم الشركة</span><input id="bName"></label><label class="fld"><span>رقم الموبايل</span><input id="bPhone" type="tel" inputmode="tel"></label></div>
+ <div class="g2"><label class="fld"><span>مساحة الطباعة</span>${sel('bSize',['220×220×250 مم','300×300×350 مم','400×400×400 مم','500×500×500 مم','مقاس خاص (اكتبه في الملاحظات)'])}</label><label class="fld"><span>نوع الهيكل</span>${sel('bType',['Cartesian (بيد سليندر)','CoreXY (أسرع وأدق)','مش عارف، اقترحوا عليا'])}</label></div>
+ <div class="g2"><label class="fld"><span>عدد النوزلات</span>${sel('bNoz',['نوزل واحد','نوزلين (لونين أو خامة دعامة)'])}</label><label class="fld"><span>أعلى حرارة نوزل</span>${sel('bTemp',['260 درجة (PLA, PETG, ABS)','300 درجة (نايلون، بولي كربونات)'])}</label></div>
+ <div class="g2"><label class="fld"><span>كابينة مقفولة</span>${sel('bEnc',['أيوه','لأ','مش عارف'])}</label><label class="fld"><span>الكمية</span><input id="bQty" type="number" min="1" value="1"></label></div>
+ <label class="fld"><span>هتطبع بيها إيه</span><input id="bUse" placeholder="قطع غيار، نماذج، منتجات للبيع"></label>
+ <label class="fld"><span>الميزانية التقريبية (ج.م)</span><input id="bBudget" type="number" min="0" placeholder="30000"></label>
+ <label class="fld"><span>ملاحظات</span><textarea id="bNote" placeholder="شاشة لمس، واي فاي، كاميرا، مستشعر خلص الفيلامنت"></textarea></label>
+ <div class="err" id="bErr"></div><button class="btn or w">ابعت طلب التصنيع</button></form>`);
+ $('#bf').onsubmit=e=>{e.preventDefault();const v=k=>$('#'+k).value.trim();if(!v('bName')||!/^01\d{9}$/.test(v('bPhone'))){$('#bErr').textContent='اكتب اسمك ورقم موبايل صح من 11 رقم';return}
+  const o={id:'B'+(1000+S.orders.length+1),type:'build',t:Date.now(),name:v('bName'),phone:v('bPhone'),size:v('bSize'),frame:v('bType'),noz:v('bNoz'),temp:v('bTemp'),enc:v('bEnc'),qty:+v('bQty')||1,use:v('bUse'),budget:+v('bBudget')||0,note:v('bNote'),status:'new'};S.orders.unshift(o);save();closeD();S.last=o;nav('done')}}
+function govD(){openD(`<h2 style="margin:0 0 12px;font-size:22px">اختار محافظة التوصيل</h2><p style="color:var(--mut);margin:0 0 12px">مدة التوصيل وسعره بيتحسبوا على حسب المحافظة.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${GOVS.map(g=>`<button class="btn" data-setgov="${g}" style="${g===S.gov?'border-color:var(--or);color:var(--or)':''}">${g}</button>`).join('')}</div>`)}
+function editP(id){const p=id?byId(id):{id:'p'+Date.now().toString(36),name:'',pn:'',cat:'heat',pic:'heat',price:0,stock:0,fit:'',specs:''};
+ openD(`<h2 style="margin:0 0 14px;font-size:24px">${id?'تعديل منتج':'منتج جديد'}</h2><form id="pf"><label class="fld"><span>اسم المنتج</span><input id="fNm" value="${esc(p.name)}"></label><div class="g2"><label class="fld"><span>رقم القطعة</span><input id="fPn" value="${esc(p.pn)}"></label><label class="fld"><span>القسم</span><select id="fCat">${CATS.map(c=>`<option value="${c.k}" ${c.k===p.cat?'selected':''}>${c.n}</option>`).join('')}</select></label></div><div class="g2"><label class="fld"><span>السعر (ج.م)</span><input id="fPrice" type="number" min="0" value="${p.price||''}"></label><label class="fld"><span>الكمية في المخزن</span><input id="fStock" type="number" min="0" value="${p.stock||0}"></label></div><label class="chk"><input type="checkbox" id="fQuote" ${p.quote?'checked':''}> السعر بعرض سعر (مش ثابت)</label><label class="fld"><span>مناسب لأنهي ماكينات أو استخدام</span><input id="fFit" value="${esc(p.fit)}"></label><div class="g2"><label class="fld"><span>الوحدة</span><input id="fUnit" value="${esc(p.unit||'')}" placeholder="قطعة، متر، كيلو، لتر، رول"></label><label class="fld"><span>المنشأ</span><select id="fOrg">${Object.entries(ORG).map(([k,n])=>`<option value="${k}" ${k===p.origin?'selected':''}>${n}</option>`).join('')}</select></label></div><label class="fld"><span>أنواع بأسعار مختلفة (اختياري: النوع:السعر وبينهم |)</span><input id="fOpts" value="${esc((p.opts||[]).map(o=>o.n+':'+o.price).join('|'))}" placeholder="تصنيع محلي:650|مستورد:950"></label><label class="fld"><span>المواصفات (كل مواصفة: اسم: قيمة، وبينهم |)</span><input id="fSpecs" value="${esc(p.specs)}"></label><label class="fld"><span>شكل الصورة</span><select id="fPic">${Object.keys(PIC).map(k=>`<option ${k===p.pic?'selected':''}>${k}</option>`).join('')}</select></label><div class="err" id="pErr"></div><button class="btn or w">حفظ المنتج</button></form>`);
+ $('#pf').onsubmit=e=>{e.preventDefault();const n=$('#fNm').value.trim();if(!n){$('#pErr').textContent='اكتب اسم المنتج';return}const q=$('#fQuote').checked,pr=+$('#fPrice').value;if(!q&&!(pr>0)&&!$('#fOpts').value.trim()){$('#pErr').textContent='اكتب السعر، أو علّم إنه بعرض سعر';return}
+  Object.assign(p,{name:n,pn:$('#fPn').value.trim(),cat:$('#fCat').value,price:pr||0,stock:+$('#fStock').value||0,quote:q,fit:$('#fFit').value.trim(),specs:$('#fSpecs').value.trim(),pic:$('#fPic').value});{const op=$('#fOpts').value.split('|').map(s=>s.split(':')).filter(a=>a.length>1&&+a[1]>0).map(([a,b])=>({n:a.trim(),price:+b}));p.unit=$('#fUnit').value.trim();p.origin=$('#fOrg').value;if(op.length){p.opts=op;p.price=Math.min(...op.map(o=>o.price))}else delete p.opts}if(!byId(p.id))S.prods.unshift(p);save();closeD();route();flash('اتحفظ المنتج')}}
+function place(){const T=totals(),c=S.co;if(!T.L.length)return;
+ const o={id:'O'+(1000+S.orders.length+1),type:'order',t:Date.now(),name:c.name,phone:c.phone,gov:c.gov,addr:(c.area?c.area+' - ':'')+c.addr,pay:c.pay,ref:c.ref||'',lines:T.L.map(x=>({id:x.id,name:x.p.name+(x.on?' ('+x.on+')':''),qty:x.qty,price:x.pr})),ship:T.ship,total:T.tot,status:c.pay==='wallet'?'wait':'new'};
+ T.L.forEach(x=>{x.p.stock=Math.max(0,x.p.stock-x.qty)});S.orders.unshift(o);S.cart=[];S.step=1;S.co={name:c.name,phone:c.phone,gov:c.gov,area:c.area,addr:c.addr};save();cartN();S.last=o;nav('done')}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.go!==undefined){closeD();if(d.go==='checkout')S.step=S.co.pay?3:S.co.name?2:1;nav(d.go)}
+ else if(d.cat!==undefined){closeD();S.f={cat:d.cat,price:'',stock:false,kind:''};S.q='';$('#q').value='';nav('cat-'+d.cat)}
+ else if(d.p){closeD();nav('p-'+d.p)}
+ else if(d.add){const n=+(($('#qty')||{}).value||1),o=+((document.querySelector('input[name=opt]:checked')||{}).value||0);addCart(d.add,n,o);addedD(byId(d.add))}
+ else if(d.buy){const n=+(($('#qty')||{}).value||1),o=+((document.querySelector('input[name=opt]:checked')||{}).value||0);addCart(d.buy,n,o);S.step=S.co.pay?3:S.co.name?2:1;nav('checkout')}
+ else if(d.zoom!==undefined){S.zm=1;zoomD()}
+ else if(d.zz){S.zm=Math.max(1,Math.min(4,(S.zm||1)+ +d.zz));zoomD()}
+ else if(d.zimg!==undefined){S.img=+d.zimg;route();zoomD()}
+ else if(d.look!==undefined)lookD();
+ else if(d.lt){LK.t=d.lt;saveLook();lookD()}
+ else if(d.lf){LK.f=d.lf;saveLook();lookD()}
+ else if(d.ls){LK.s=d.ls;saveLook();lookD()}
+ else if(d.lreset!==undefined){for(const k in LK)delete LK[k];saveLook();lookD()}
+ else if(d.supply!==undefined)supplyForm();
+ else if(d.build!==undefined)buildForm();
+ else if(d.quote!==undefined)quoteForm(d.quote);
+ else if(d.close!==undefined)closeD();
+ else if(d.gov!==undefined)govD();
+ else if(d.setgov){S.gov=d.setgov;save();brand();closeD();route()}
+ else if(d.img!==undefined){S.img=+d.img;route()}
+ else if(d.rm!==undefined){S.cart.splice(+d.rm,1);save();cartN();route()}
+ else if(d.fc!==undefined){S.f.cat=d.fc;route()}
+ else if(d.clear!==undefined){S.f={cat:'',price:'',stock:false,kind:''};route()}
+ else if(d.step){S.step=+d.step;route()}
+ else if(d.place!==undefined)place();
+ else if(d.sc){const r=t.parentElement.querySelector('.rowp');r.scrollBy({left:-d.sc*r.clientWidth*.8})}
+ else if(d.hs){const sl=$('#slides');const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);goSlide((i+ +d.hs+HERO.length)%HERO.length)}
+ else if(d.dot!==undefined)goSlide(+d.dot);
+ else if(d.t){S.tab=d.t;route()}
+ else if(d.closeO){const o=S.orders.find(x=>x.id===d.closeO);if(o)o.status='ok';save();route()}
+ else if(d.edit!==undefined)editP(d.edit);
+ else if(d.del){if(d.sure){S.prods=S.prods.filter(p=>p.id!==d.del);LS.set('del2',[...LS.get('del2',[]),d.del]);save();route()}else{t.dataset.sure=1;t.textContent='متأكد؟';t.style.color='var(--red)'}}
+ else if(d.reset!==undefined){S.prods=JSON.parse(JSON.stringify(SEED));LS.set('del2',[]);S.orders=[];S.cart=[];save();cartN();route();flash('رجعت البيانات التجريبية')}
+ else if(d.top!==undefined)scrollTo({top:0,behavior:'smooth'})});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+$('#sForm').onsubmit=e=>{e.preventDefault();S.q=$('#q').value.trim();S.f={cat:$('#sCat').value,price:'',stock:false,kind:''};nav('search')};
+addEventListener('hashchange',route);
+window.PX={S,PIC,esc,nf,money,nav,route,addCart,openD,closeD,quoteForm,supplyForm,editP,byId,catN,save,flash,cartN,chrome};applyLook();chrome();route();
+}
+</script>
+<script src="plastix-ai.js"></script>
+<script src="plastix-live.js"></script>
+</body>
+</html>
