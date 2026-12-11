@@ -20,7 +20,13 @@
   const CATPIC = { heat: "heat", ptfe: "tsheet", sens: "photo", elec: "inv", hyd: "hose", mech: "bear", cons: "cotton", chem: "can", tools: "calip", safe: "glove", pack: "film", print: "tube", p3d: "spool", plast: "nozzle" };
   const catOf = d => { const s = [d.name, d.cat, d.desc].join(" "); for (const [r, k] of CATMAP) if (r.test(s)) return k; return "cons"; };
 
+  // catalog values end up in HTML: ids and images must have a safe shape, everything else is escaped by the store
+  const SAFE_ID = /^[A-Za-z0-9_-]{1,40}$/;
+  const SAFE_IMG = /^(data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^"'<>\s]+)$/;
   function toProd(d) {
+    if (!SAFE_ID.test(d.id || "")) return null;
+    if (d.img && !SAFE_IMG.test(d.img)) d.img = "";
+    d.name = String(d.name || "").slice(0, 200); d.desc = String(d.desc || "").slice(0, 600);
     const cat = catOf(d);
     let pic = CATPIC[cat] && PIC[CATPIC[cat]] ? CATPIC[cat] : "svc";
     if (d.img) { pic = "img_" + d.id; PIC[pic] = '<img src="' + d.img + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain">'; }
@@ -46,7 +52,7 @@
       const snap = await ref("catalog").get();
       const store = snap.docs.find(x => x.id === "_store");
       if (store) { const s = store.data(); if (s.wa) S.set.wa = String(s.wa).replace(/\D/g, "").replace(/^20/, "").replace(/^(?!0)/, "0"); if (s.name) S.set.name = s.name; }
-      const items = snap.docs.filter(x => x.id !== "_store").map(x => toProd(x.data()));
+      const items = snap.docs.filter(x => x.id !== "_store").map(x => toProd(x.data())).filter(Boolean);
       if (items.length) {
         S.prods.splice(0, S.prods.length, ...items);
       } else if (S.prods.some(p => p.live)) {
