@@ -95,9 +95,24 @@
   const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch (e) { return []; } };
   const setQueue = q => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-50))); } catch (e) {} };
   // a write either succeeds, or fails because of the network (kept for later), or is refused (dropped, so it cannot loop forever)
+  // the order goes in one batch with two stamps the server checks: a day counter (spacing between orders and a daily cap)
+  // and a per-phone stamp. If the server says "too soon" the order stays queued and is tried again a little later.
+  const dayId = () => { const d = new Date(); return "d" + d.getUTCFullYear() + "_" + (d.getUTCMonth() + 1) + "_" + d.getUTCDate(); };
   async function send(w) {
-    try { await db(); await ref("weborders").doc(w.id).set(w); return "ok"; }
-    catch (e) { return e && e.code === "permission-denied" ? "refused" : "later"; }
+    try {
+      await db();
+      const dref = ref("webrate").doc(dayId());
+      const cur = await dref.get({ source: "server" });
+      const n = cur.exists ? (+cur.data().n || 0) + 1 : 1;
+      const ts = firebase.firestore.FieldValue.serverTimestamp();
+      const b = DB.batch();
+      b.set(dref, { n, t: ts, last: w.id });
+      b.set(ref("webrate").doc("p" + w.phone), { t: ts });
+      const doc = Object.assign({}, w); delete doc.tries;
+      b.set(ref("weborders").doc(w.id), doc);
+      await b.commit();
+      return "ok";
+    } catch (e) { return e && e.code === "permission-denied" ? "refused" : "later"; }
   }
   let busy = false;
   async function flush() {
@@ -106,10 +121,11 @@
       for (const w of queue()) {
         const r = await send(w);
         if (r === "later") break;
+        if (r === "refused" && (w.tries = (w.tries || 0) + 1) < 15) { setQueue(queue().map(x => x.id === w.id ? w : x)); continue; }
         setQueue(queue().filter(x => x.id !== w.id));
       }
     } finally { busy = false; }
-    if (queue().length && navigator.onLine) setTimeout(flush, 30000);
+    if (queue().length && navigator.onLine) setTimeout(flush, 20000);
   }
   function hook() {
     if (S.orders.__fam) return;
